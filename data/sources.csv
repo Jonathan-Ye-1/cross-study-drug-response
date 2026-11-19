@@ -1,0 +1,7 @@
+dataset,release,role,url,endpoint_status,owner
+CANDLE_FOUR_STUDIES,to_record,replication,https://modac.cancer.gov/assetDetails?dme_data_id=NCI-DME-MS01-8088592,verify dose-level growth scale,A
+GDSC1,to_record,source,https://zenodo.org/records/21990477,verify IC50 definition and units,A
+CTRP,to_record,external,https://zenodo.org/records/21990477,verify IC50 fit and censoring,A
+PRISM,to_record,external,https://zenodo.org/records/21990477,inspect available endpoints and screen version,A
+NCI60,to_record,external_or_separate_task,https://zenodo.org/records/21990477,keep GI50 separate from IC50,A
+DepMap_RNAseq,to_record,features,https://zenodo.org/records/21990477,verify count or normalized expression scale,A
