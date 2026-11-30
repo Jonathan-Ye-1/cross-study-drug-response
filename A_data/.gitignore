@@ -1,0 +1,21 @@
+# Member A: code, README, figures, logs and result tables go to GitHub.
+# Data goes to Google Drive (see README "Folder layout"); it can also be rebuilt with the commands in "Rebuild".
+raw/
+processed/
+results/exp1_preds/
+results/exp2_preds/
+results/robust/*.json
+*.pkl
+*.rds
+*.RDS
+*.parquet
+.DS_Store
+__pycache__/
+logs/r_pkgs*.log
+logs/dl_*.log
+logs/brew_r.log
+# run logs: kept locally; the numbers that matter are in results/ and logs/*.csv
+logs/*.log
+_old_v1/
+# A's internal split check: the shared split is frozen by C, so this folder is not published
+splits/
