@@ -2,6 +2,7 @@
 
 Everything here can be rebuilt from scratch with the commands in "Rebuild". Large data files (`processed/`, `results/exp1_preds/`) are shared through Google Drive, not Git; `raw/` is downloaded again with the commands below. What A hands over and the open team decisions: `CONTRACT.md`. Python packages: `requirements.txt`.
 
+Data package (Google Drive): https://drive.google.com/drive/folders/1I578Hs13GdGgP7xk15hn_75RWddbPPuS?usp=drive_link
 ## Folder layout
 
 ```
