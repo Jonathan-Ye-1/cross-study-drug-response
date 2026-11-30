@@ -1,0 +1,5 @@
+study,xia_table1_dose_rows,raw_dose_rows,match_table1,after_dropna,after_has_expression,after_has_drug_fp,n_cells,n_drugs,xia_table1_pairs,agg_pairs
+CTRP,6171005,6171005,True,6171005,5647314,5083096,812,495,395263,395263
+GDSC,1894212,1894212,True,1894212,1200213,1146393,672,239,225480,225480
+CCLE,93251,93251,True,93251,87665,87665,474,24,11670,11670
+gCSI,58094,58094,True,58094,50822,50822,357,16,6455,6455

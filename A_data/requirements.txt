@@ -1,0 +1,12 @@
+# Member A (data and tree baselines). Versions used for the results in this folder.
+# Reading the data tables only needs pandas + pyarrow.
+pandas==2.3.2
+numpy==2.2.6
+pyarrow==24.0.0
+scipy==1.15.3
+scikit-learn==1.6.1
+lightgbm==4.7.0
+rdkit==2026.09.2
+matplotlib==3.11.0
+ai4clinic==0.1.2        # per-drug metrics in evaluate.py, as in the review (installs torch)
+# R side (PharmacoSet export only): R 4.6.2 + Bioconductor PharmacoGx 3.16.0, see scripts/install_r_pkgs.R

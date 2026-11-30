@@ -1,0 +1,17 @@
+target,group,records,share,cells,drugs
+CTRPv2,"seen drug, seen cell",28878,0.0809,497,69
+CTRPv2,"seen drug, new cell",18588,0.052,323,69
+CTRPv2,"new drug, seen cell",188162,0.5269,497,474
+CTRPv2,"new drug, new cell",121497,0.3402,324,474
+PRISM,"seen drug, seen cell",30407,0.0473,308,101
+PRISM,"seen drug, new cell",16509,0.0257,168,101
+PRISM,"new drug, seen cell",385343,0.5999,308,1331
+PRISM,"new drug, new cell",210062,0.327,168,1331
+gCSI,"seen drug, seen cell",5583,0.4716,383,26
+gCSI,"seen drug, new cell",1965,0.166,142,26
+gCSI,"new drug, seen cell",3171,0.2678,384,16
+gCSI,"new drug, new cell",1120,0.0946,142,16
+CCLE,"seen drug, seen cell",3714,0.3543,331,12
+CCLE,"seen drug, new cell",1629,0.1554,142,12
+CCLE,"new drug, seen cell",3597,0.3431,331,11
+CCLE,"new drug, new cell",1543,0.1472,142,11

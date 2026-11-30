@@ -1,0 +1,35 @@
+{
+ "model": "lgbm",
+ "n_rows_cap": 200000,
+ "seed": 0,
+ "studies": {
+  "CTRP": {
+   "rows_total": 5083096,
+   "rows_used": 200000,
+   "frac": 0.0393,
+   "cells": 812,
+   "drugs": 495
+  },
+  "GDSC": {
+   "rows_total": 1146393,
+   "rows_used": 200000,
+   "frac": 0.1745,
+   "cells": 672,
+   "drugs": 239
+  },
+  "CCLE": {
+   "rows_total": 87665,
+   "rows_used": 87665,
+   "frac": 1.0,
+   "cells": 474,
+   "drugs": 24
+  },
+  "gCSI": {
+   "rows_total": 50822,
+   "rows_used": 50822,
+   "frac": 1.0,
+   "cells": 357,
+   "drugs": 16
+  }
+ }
+}

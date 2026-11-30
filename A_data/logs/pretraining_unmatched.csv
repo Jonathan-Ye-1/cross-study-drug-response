@@ -1,0 +1,57 @@
+tdc_task,name,kind
+gdsc1,GNF-2,drug
+gdsc1,CGP-60474,drug
+gdsc1,CGP-082996,drug
+gdsc1,A-770041,drug
+gdsc1,WH-4-023,drug
+gdsc1,WZ-1-84,drug
+gdsc1,BMS-509744,drug
+gdsc1,CMK,drug
+gdsc1,A-443654,drug
+gdsc1,XMD8-85,drug
+gdsc1,Salubrinal,drug
+gdsc1,CP466722,drug
+gdsc1,JNK-9L,drug
+gdsc1,HG6-64-1,drug
+gdsc1,DMOG,drug
+gdsc1,FTI-277,drug
+gdsc1,IPA-3,drug
+gdsc1,LFM-A13,drug
+gdsc1,AS601245,drug
+gdsc1,AS605240,drug
+gdsc1,STF-62247,drug
+gdsc1,NG-25,drug
+gdsc1,VX-11e,drug
+gdsc1,FR-180204,drug
+gdsc1,Zibotentan,drug
+gdsc1,VNLG/124,drug
+gdsc1,KIN001-244,drug
+gdsc1,WHI-P97,drug
+gdsc1,KIN001-266,drug
+gdsc1,MPS-1-IN-1,drug
+gdsc1,T0901317,drug
+gdsc1,KIN001-270,drug
+gdsc1,AICA Ribonucleotide,drug
+gdsc1,BX795,drug
+gdsc1,JNK Inhibitor VIII,drug
+gdsc1,Wee1 Inhibitor,drug
+gdsc1,CCT007093,drug
+gdsc1,EHT-1864,drug
+gdsc1,Cetuximab,drug
+gdsc1,XMD8-92,drug
+gdsc1,Rucaparib,drug
+gdsc1,IOX2,drug
+gdsc1,UNC1215,drug
+gdsc1,SGC0946,drug
+gdsc2,Wee1 Inhibitor,drug
+gdsc2,KRAS (G12C) Inhibitor-12,drug
+gdsc2,VX-11e,drug
+gdsc1,NCI-H510A,cell
+gdsc1,U031,cell
+gdsc1,NCI-H290,cell
+gdsc1,H3255,cell
+gdsc1,SCC90,cell
+gdsc1,WM793B,cell
+gdsc2,H3255,cell
+gdsc2,SCC90,cell
+gdsc2,WM793B,cell

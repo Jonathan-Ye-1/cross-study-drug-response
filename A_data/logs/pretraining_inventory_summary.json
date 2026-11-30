@@ -1,0 +1,20 @@
+{
+ "gdsc1": {
+  "pairs": 177310,
+  "drugs": 208,
+  "cells": 958,
+  "drugs_mapped": 164,
+  "cells_mapped": 952,
+  "pairs_mapped": 143262
+ },
+ "gdsc2": {
+  "pairs": 92703,
+  "drugs": 137,
+  "cells": 805,
+  "drugs_mapped": 134,
+  "cells_mapped": 802,
+  "pairs_mapped": 90193
+ },
+ "inventory_unique_pairs": 191206,
+ "reference": "TDC DrugRes GDSC1 + GDSC2 (Harvard Dataverse file IDs 4165726, 4165727), all pairs; upper bound of TxGemma exposure"
+}

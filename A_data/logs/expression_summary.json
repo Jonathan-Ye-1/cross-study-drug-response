@@ -1,0 +1,9 @@
+{
+ "profiles": 1494,
+ "models": 1478,
+ "duplicate_profiles_averaged": 16,
+ "landmark_genes_total": 978,
+ "landmark_genes_found": 978,
+ "landmark_genes_missing": [],
+ "library_size_median": 136526624.0
+}

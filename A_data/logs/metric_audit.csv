@@ -1,0 +1,9 @@
+study,metric,n,finite_pct,median,note,in_tested_range_pct
+CTRPv2,AAC (0-100),395263,100.0,11.4403672335498,,
+CTRPv2,IC50 recomputed (uM),395263,97.5,5.43531961463837,range = per-experiment tested doses,84.9
+PRISM,AAC (0-1),726814,100.0,0.0704690216581773,,
+PRISM,IC50 recomputed (uM),726814,64.9,2.582270666777215,range assumed 0.0006-10 uM (PRISM secondary design),57.0
+PRISM,IC50 published (uM),726814,48.9,1.49742521861182,,47.7
+NCI60,AAC (0-100),4907037,99.0,14.7628375,,
+NCI60,IC50 recomputed (log10 M),4907037,70.7,-4.65274968390305,,55.0
+NCI60,GI50 (log10 M),4907037,97.6,-4.7635,"GI50 = 50% growth inhibition (SRB), not IC50",64.1

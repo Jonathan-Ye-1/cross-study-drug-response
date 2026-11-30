@@ -1,0 +1,201 @@
+# Member A: data and tree-model baselines
+
+Everything here can be rebuilt from scratch with the commands in "Rebuild". Large data files (`processed/`, `results/exp1_preds/`) are shared through Google Drive, not Git; `raw/` is downloaded again with the commands below. What A hands over and the open team decisions: `CONTRACT.md`. Python packages: `requirements.txt`.
+
+## Folder layout
+
+```
+A_data/
+  raw/candle/      Xia et al. 2022 processed data (ANL CANDLE FTP, Pilot1/combo)
+  raw/zenodo/      PharmacoSets + DepMap files (Zenodo record 21990477, CC-BY-4.0)
+  raw/tdc/         TDC drug-response files gdsc1.pkl, gdsc2.pkl (Harvard Dataverse 4165726, 4165727)
+  processed/
+    exp1_dose/       experiment 1: one parquet per study (dose-level growth)
+    exp1_features/   experiment 1: cell / drug feature tables (author's files)
+    pset_csv/        raw CSV exports of each PharmacoSet (from R)
+    exp2_response/   experiment 2: one parquet per study (cell-drug pair level)
+    exp2_features/   experiment 2: expression, drug table, fingerprints, cell table
+    exp2_table/      experiment 2: modeling tables handed to C (one per endpoint)
+    pretraining/     TDC GDSC drug / cell pairs in project IDs
+  results/         experiment 1 baselines, experiment 2 preliminary check, consistency
+  logs/            row counts at every step, metric audit, overlap tables, download checks
+  scripts/         all code (Python 3.13, R 4.6.2 + PharmacoGx 3.16.0)
+  figures/         slide figures
+```
+
+Python packages: `requirements.txt` (pandas 2.3.2, numpy 2.2.6, pyarrow 24.0.0, scikit-learn 1.6.1, lightgbm 4.7.0, rdkit 2026.09.2, matplotlib 3.11.0, ai4clinic 0.1.2).
+Only pandas + pyarrow are needed to read the data files.
+
+## Experiment 1: Xia et al. 2022 replication (dose-level growth)
+
+**`processed/exp1_dose/<STUDY>.parquet`**, STUDY in CTRP, GDSC, CCLE, gCSI
+
+| column | meaning |
+|---|---|
+| STUDY | source study |
+| CELL_ID | cell line ID used by the authors (e.g. `CCLE.22RV1`), joins `cell_lincs1000.parquet` |
+| DRUG_ID | drug ID used by the authors (e.g. `CTRP.1`), joins `drug_pfp1024.parquet` / `drug_dragon7.parquet` |
+| LOG_CONC | log10 molar concentration |
+| GROWTH | rescaled growth, -100 to 300 (100 = no effect, < 0 = cell killing). **Prediction target.** |
+
+**`processed/exp1_features/`**
+- `cell_lincs1000.parquet`: 15,198 samples × 942 LINCS genes, ComBat batch-corrected (author's file).
+- `drug_pfp1024.parquet`: 1,801 drugs × 1,024-bit path fingerprint (Dragon 7).
+- `drug_dragon7.parquet`: 1,801 drugs × 5,270 Dragon 7 descriptors (optional; contains NaN).
+
+Row counts match Xia Table 1 exactly (`logs/exp1_counts.csv`).
+
+## Experiment 2: new studies, shared IDs (cell-drug pair level)
+
+**`processed/exp2_response/<STUDY>.parquet`**, STUDY in PRISM, CTRPv2, NCI60, GDSC2, gCSI, CCLE
+
+| study | cell-drug pairs | cells | drugs | pairs with IC50 inside tested range |
+|---|---|---|---|---|
+| PRISM | 642,321 | 476 | 1,432 | 382,551 (59.6%) |
+| CTRPv2 | 357,125 | 821 | 543 | 304,234 (85.2%) |
+| NCI60 | 2,408,549 | 69 | 57,174 | 1,207,906 (50.2%) |
+| GDSC2 | 84,464 | 615 | 163 | 23,962 (28.4%) |
+| gCSI | 11,839 | 527 | 42 | 5,968 (50.4%) |
+| CCLE | 10,483 | 473 | 23 | 3,479 (33.2%) |
+
+Totals: 58,328 drugs, 969 cell lines. Shared drugs / cells between every pair of studies: `logs/exp2_overlap.csv` (e.g. GDSC2 ∩ CTRPv2 = 69 drugs, 497 cells; GDSC2 ∩ PRISM = 101 drugs, 308 cells).
+
+Study notes:
+- GDSC2: 36 of 190 drugs have no SMILES in the PSet (mostly coded compounds such as `ERK_2440`). 9 of them (e.g. Talazoparib, Alpelisib, Dinaciclib) share a name with another study and get its structure through DRUG_KEY; the other 27 are dropped (163 drugs kept). Only 615 of 808 cell lines have DepMap RNA-seq.
+- CCLE: the PSet repeats each fitted curve once per dose point; exact duplicate rows are removed, so N_REP = 1. The tested range is taken from the CCLE design (8 doses, 0.0025-8 µM) because the PSet has no per-experiment doses.
+- NCI60: only rows measured in molar units are kept (0.9% of rows use other units and are dropped). Only 69 of the 163 NCI-60 cell keys reach the final table: many are non-human or retired lines (P388, CHO, the `_H_Fine` glioma series), and 11 well-known lines (e.g. COLO 205, DU 145, MOLT-4) map to DepMap but have no RNA-seq in this DepMap release.
+- Drug matching ignores 17 names that label more than two different structures (library labels such as NCI-60's "ROCHE KINASE SET", 210 compounds); before this fix those compounds were merged into one PRISM drug.
+
+| column | meaning |
+|---|---|
+| STUDY | source study |
+| MODEL_ID | DepMap ModelID (e.g. `ACH-000001`), shared across studies, joins expression and `cells.parquet` |
+| DRUG_KEY | shared drug ID across studies (`IK_` + InChIKey first 14 chars, or `NM_` + cleaned name) |
+| AAC | area above the dose-response curve, PharmacoGx recomputed, **rescaled to 0-1** in every study (higher = more sensitive) |
+| LN_IC50_UM | natural log of PharmacoGx recomputed IC50 in µM (±inf from failed fits set to NaN) |
+| IC50_IN_RANGE | True if that IC50 lies inside the tested dose range (otherwise it is an extrapolation) |
+| LN_GI50_UM | NCI-60 only: ln(GI50 in µM), set only when GI50 is inside the tested range |
+| N_REP | number of replicate experiments merged (median) |
+
+**`processed/exp2_features/`**
+- `cell_lincs978_log2cpm.parquet`: 1,478 DepMap cell lines × 978 LINCS landmark genes, log2(CPM + 1). CPM uses the full library size; 19 old LINCS symbols were mapped to current HGNC names; 16 cell lines with two RNA profiles were averaged.
+- `drugs.parquet`: DRUG_KEY, NAME, canonical SMILES (RDKit), InChIKey, LOCAL_IDS (IDs in each study), STUDIES, N_DISTINCT_SMILES (> 1 when stereoisomers or salts were merged by the InChIKey block, e.g. doxorubicin + epirubicin; only one SMILES is kept).
+- `drug_morgan1024.parquet`: 1,024-bit Morgan fingerprint, radius 2, per DRUG_KEY.
+- `cells.parquet`: MODEL_ID, name, lineage, disease, subtype, STUDIES, **DESCRIPTION** (one-sentence text for the TxGemma prompt).
+
+## Experiment-2 modeling tables (handed to C) and pretraining inventory
+
+`scripts/export_table.py` writes one prepared table per endpoint to `processed/exp2_table/`:
+
+| file | records | endpoint / unit |
+|---|---|---|
+| `exp2_aac.csv.gz` | 1,106,232 | `aac` / `fraction_0_1` (higher = more sensitive) |
+| `exp2_ln_ic50.csv.gz` | 840,302 | `ln_ic50` / `ln(uM)`, finite IC50 only, `ic50_in_range` flag |
+
+Required columns `record_id, dataset, cell_id, drug_id, endpoint, unit, value`; optional `smiles, cell_description, cancer_type, drug_name, n_rep, ic50_in_range`. `record_id = <dataset>:<cell_id>:<drug_id>` is unique and stable across rebuilds. Studies: GDSC2 (source) + CTRPv2, PRISM, gCSI, CCLE. Features are not repeated per pair (that would be about 8 GB); `scripts/lgbm_on_manifest.py` joins them by ID, trains on C's frozen source split and predicts every frozen target ID. Group sizes per target: `logs/exp2_exposure_groups.csv`.
+
+`scripts/build_pretraining_inventory.py` maps every drug / cell pair in TDC's GDSC1 and GDSC2 drug-response files (Harvard Dataverse 4165726, 4165727) to project IDs: `processed/pretraining/tdc_gdsc_inventory.csv` (191,206 pairs; summary and unmatched names in `logs/`). It is an upper bound of what TxGemma may have seen; unmatched records have unknown exposure.
+
+The split is frozen by C. `scripts/make_splits.py`, `scripts/exp2_lgbm.py` and `scripts/evaluate.py` are A's internal preliminary check (results in `results/exp2_metrics.csv`, `results/exp2_baselines.csv`); their split is not part of the handoff. `evaluate.py` adds per-drug metrics (`ai4clinic.metrics.corr4drug`, as in the review) and `drug_mean` / `global_mean` baselines. Cross-study AAC agreement (incl. NCI60): `scripts/consistency.py` → `results/exp2_consistency.csv`, `figures/fig4_consistency.png`.
+
+## How IDs were matched
+
+- **Cell lines → DepMap ModelID**: PRISM has `depmap_id`, CCLE has `CCLE.depMapID`. CTRPv2, NCI-60, GDSC2 and gCSI use the Cellosaurus accession, matched to `sample_info.csv` RRID; if missing, the stripped cell line name is used.
+- **Drugs → DRUG_KEY**: union-find over two rules, applied across all studies. Same InChIKey connectivity block (first 14 characters, ignores salts/stereo), **or** same cleaned name (upper case, letters and digits only; names shorter than 4 characters and NSC numbers are not used). When an InChIKey is missing it is computed from the SMILES with RDKit.
+- Pairs whose drug has no parsable SMILES or whose cell line has no RNA-seq are removed; counts at every step are in `logs/exp2_counts.csv`.
+
+## Response metric: please agree on this together
+
+How often IC50 lies inside the tested dose range (CTRPv2, PRISM, NCI-60 rows: raw-row audit in `logs/metric_audit.csv`; GDSC2, gCSI, CCLE rows: pair level, from `IC50_IN_RANGE` in `logs/exp2_counts.csv`):
+
+| study | IC50 finite | IC50 inside tested range | AAC finite |
+|---|---|---|---|
+| CTRPv2 | 97.5% | 84.9% | 100% |
+| PRISM | 64.9% | ~57% (range assumed 0.0006-10 µM) | 100% |
+| NCI-60 | 70.7% | 55.0% | 99% |
+| GDSC2 | 49.0% | 28.4% (pair level) | 99.6% |
+| gCSI | 64.2% | 50.4% (pair level) | 99.9% |
+| CCLE | 48.3% | 33.2% (pair level) | 100% |
+
+Suggestion: use **AAC** for cross-study experiments. **GDSC2 ln(IC50) is inside the tested range for only 28% of pairs**; if ln(IC50) is kept as the TxGemma target, either train on `IC50_IN_RANGE == True` only or report both. Of the other GDSC2 pairs, 25% have an IC50 outside the tested range (extrapolated from the fitted curve, median about 24 µM) and 46% have no IC50 at all (the curve never reaches 50%). The in-range pairs are the more sensitive ones (median AAC 0.24 vs 0.08 overall), so training only on them biases the model.
+
+## Experiment 1 baseline results
+
+`results/exp1_lgbm_matrix.csv`, `results/exp1_rf_matrix.csv`: R², MAE for every train → test cell, plus Xia's value and the difference.
+`results/exp1_preds/<model>_<train>_to_<test>.parquet`: per-row predictions (CELL_ID, DRUG_ID, LOG_CONC, GROWTH, PRED, FOLD for the diagonal). The IDs carry a study prefix (`CTRP.xxx`, `GDSC.xxx`), so they never match across studies: do not use these files for seen/unseen analysis, use experiment 2 instead.
+
+R², ours (Xia), rows = train, columns = test:
+
+| LightGBM | CTRP | GDSC | CCLE | gCSI |
+|---|---|---|---|---|
+| CTRP | .65 (.67) | .22 (.25) | .55 (.56) | .49 (.54) |
+| GDSC | .20 (.19) | .56 (.55) | .43 (.41) | .47 (.58) |
+| CCLE | -.10 (-.01) | -.20 (-.03) | .70 (.60) | .31 (.26) |
+| gCSI | -.21 (-.02) | -.23 (-.03) | .17 (.22) | .74 (.50) |
+
+| Random Forest | CTRP | GDSC | CCLE | gCSI |
+|---|---|---|---|---|
+| CTRP | .64 (.30) | .22 (.15) | .56 (.45) | .42 (.17) |
+| GDSC | .21 (.14) | .54 (.13) | .38 (.17) | .45 (.08) |
+| CCLE | -.04 (-.03) | -.12 (-.11) | .71 (.17) | .36 (.32) |
+| gCSI | -.27 (-.51) | -.25 (-.59) | .13 (-.09) | .79 (.25) |
+
+- LightGBM reproduces Xia Table 5 closely (mean |difference| 0.03 on the CTRP and GDSC rows, 0.08 over all 16 cells).
+- Our RF is clearly better than Xia's RF (Table 4; mean +0.16 off the diagonal) and on average equal to our LightGBM (mean difference -0.002). The pattern is the same as in the paper: models trained on the small studies (CCLE, gCSI) do not transfer to CTRP / GDSC, and the CCLE row matches Xia within 0.04.
+- Settings check (`scripts/rf_param_check.py`, `results/rf_param_check.csv`; gCSI, 20k rows, 30 trees, same rows and folds for every setting). Xia used sklearn 0.22 defaults (all features at every split, leaves down to 1 sample); we use `max_features=0.33, min_samples_leaf=5`.
+
+| setting | max_features | min_samples_leaf | gCSI 5-fold R² | gCSI → CCLE R² |
+|---|---|---|---|---|
+| ours | 0.33 | 5 | 0.767 | 0.154 |
+| only leaf changed | 0.33 | 1 | 0.773 | 0.146 |
+| only features changed | 1.0 | 5 | 0.763 | -0.098 |
+| sklearn default (Xia) | 1.0 | 1 | 0.765 | -0.150 |
+
+  Using all features at every split lowers the cross-study R² from 0.15 to -0.15 (Xia: -0.09), so `max_features` explains most of the off-diagonal gap. It does not change the within-study R² (0.77 in every setting), so the diagonal gap (ours 0.79 vs Xia 0.25 for gCSI) has another cause, possibly a different data version. This is one study at reduced size, not the full matrix.
+- Xia's tables are images in the paper; values were read from Europe PMC (PMC8769697, files bbab356fx1/fx2.jpg). NCI60 rows/columns are not used.
+
+**Robustness (LightGBM, `results/exp1_lgbm_robustness.csv`)**
+- Seeds 0, 1, 2 at 200k rows (seed changes both the row sample and the model): the largest SD over the 16 cells is 0.048; for the CTRP and GDSC rows every SD is ≤ 0.03. The CCLE and gCSI rows vary more because those models see only 24 and 16 drugs.
+- Rows per study (seed 0), CTRP and GDSC rows (CCLE and gCSI always use all their rows):
+
+| train → test | 100k | 200k | 400k |
+|---|---|---|---|
+| CTRP → CTRP | .636 | .649 | .655 |
+| CTRP → GDSC | .219 | .222 | .233 |
+| CTRP → CCLE | .546 | .547 | .562 |
+| CTRP → gCSI | .471 | .491 | .518 |
+| GDSC → CTRP | .195 | .200 | .196 |
+| GDSC → GDSC | .545 | .555 | .561 |
+| GDSC → CCLE | .425 | .433 | .437 |
+| GDSC → gCSI | .456 | .472 | .466 |
+
+  Doubling the rows from 200k to 400k changes R² by at most +0.03 (CTRP → gCSI); every cell keeps its sign and ranking, so the 200k subsample does not change the conclusions. Using all 5.08M CTRP rows might add a few hundredths more for CTRP-trained models.
+
+Settings: features = 942 genes + 1,024 PFP bits + LOG_CONC; each study subsampled to ≤ 200,000 rows (LightGBM) / ≤ 100,000 rows (RF), seed 0; diagonal = 5-fold GroupKFold by cell line; LightGBM trees = min(400, 4 × number of training drugs).
+
+## Rebuild
+
+```bash
+cd A_data
+scripts/dl_candle.sh drug_info combined_cl_metadata pan_drugs_dragon7_PFP.tsv pan_drugs_dragon7_descriptors.tsv combined_rnaseq_data_lincs1000_combat combined_single_response_agg rescaled_combined_single_drug_growth
+scripts/dl_zenodo.sh GSE92742_Broad_LINCS_gene_info_delta_landmark.csv sample_info.csv OmicsProfiles.csv OmicsExpressionRNASeQCGeneCountProfile.csv PSet_PRISM.rds CTRPv2.1_PSet.rds NCI60-2026_PSet.rds GDSC2.rds PSet_gCSI2019.rds CCLE_PharmacoSet.RDS
+scripts/install_r_pkgs.sh                       # R + PharmacoGx; macOS + Homebrew paths. Elsewhere: Rscript scripts/install_r_pkgs.R
+python scripts/build_candle.py                  # experiment 1 tables
+for s in PRISM:PSet_PRISM.rds CTRPv2:CTRPv2.1_PSet.rds NCI60:NCI60-2026_PSet.rds GDSC2:GDSC2.rds gCSI:PSet_gCSI2019.rds CCLE:CCLE_PharmacoSet.RDS; do
+  Rscript scripts/export_pset.R raw/zenodo/${s#*:} processed/pset_csv/${s%%:*}; done
+python scripts/audit_metrics.py
+python scripts/build_expression.py
+python scripts/build_exp2.py && python scripts/build_exp2_stage2.py
+python scripts/exp1_baseline.py lgbm 200000
+python scripts/exp1_baseline.py rf 100000
+scripts/run_robustness.sh                       # LightGBM seeds 1-2 and 100k / 400k rows -> results/exp1_lgbm_robustness.csv
+python scripts/make_figures.py                  # figures/fig1_r2_vs_xia, fig2_sample_size, fig3_exp2_overlap (.png)
+python scripts/rf_param_check.py                # RF settings check on gCSI -> results/rf_param_check.csv
+python scripts/consistency.py                   # cross-study AAC agreement -> fig4
+python scripts/export_table.py                  # modeling tables -> processed/exp2_table/
+mkdir -p raw/tdc && for p in gdsc1:4165726 gdsc2:4165727; do curl -sL "https://dataverse.harvard.edu/api/access/datafile/${p#*:}" -o raw/tdc/${p%%:*}.pkl; done
+python scripts/build_pretraining_inventory.py   # -> processed/pretraining/tdc_gdsc_inventory.csv
+python scripts/lgbm_on_manifest.py --data processed/exp2_table/exp2_aac.csv.gz --source-split <csv> --target-split <csv> --out <dir>
+# internal check only: make_splits.py --version v2, exp2_lgbm.py, evaluate.py --baselines, evaluate.py <preds>
+# scripts/audit_metrics.py needs processed/pset_csv/ (902 MB, not in the Drive package): run the export_pset.R loop first
+```
