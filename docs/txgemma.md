@@ -2,7 +2,7 @@
 
 Owner: B. C supplies frozen manifests.
 
-The [Apple Silicon AAC workflow](../B_txgemma/README.md) documents the completed GDSC2 → CCLE run and its reproducibility inputs.
+The [Apple Silicon AAC workflow](../B_txgemma/README.md) documents the completed GDSC2 → CCLE and GDSC2 → gCSI runs and their reproducibility inputs.
 
 The initial scripts use Hugging Face Transformers and PEFT. They have not been validated on a real GPU or downloaded model checkpoint in the initial framework. Run a small source-only pilot before a full experiment. The supplied one-epoch configuration is for that pilot.
 
