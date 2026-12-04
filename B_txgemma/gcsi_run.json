@@ -1,0 +1,27 @@
+{
+  "source": "GDSC2",
+  "target": "gCSI",
+  "endpoint": "aac",
+  "unit": "fraction_0_1",
+  "model": "google/txgemma-2b-predict",
+  "revision": "6b0eb81135ad9e73c9c18409c03e315a5a23a18f",
+  "source_manifest_sha256": "21f94f609790a574af18c61212cb5c8b9d97fcc5d0435d0c59068d6825667cce",
+  "target_manifest_sha256": "fe03ac9f847e6c3bb91c2f30dbff822fc39d27f124c7b004f2042d94f9f4f41f",
+  "table_sha256": "0e9b8b2b290f31bff3dd9b89526be40cae2e7206ff01d2571bb52b789fb396cc",
+  "adapter_sha256": "8e54b622b67f5917087f5e9d8884e905271d5f5f486b2cb1b389190a06b9bf8b",
+  "source_training_run_sha256": "a7123491fb78676fd0cfc4b5834eebc4e9899f41c8ad8c541f09f4b8584f1ff8",
+  "source_train_records": 68064,
+  "target_test_records": 11192,
+  "aac_integer_scale": 1000,
+  "inference_batch": 4,
+  "max_new_tokens": 24,
+  "device": "mps",
+  "prediction_coverage": {
+    "base_test": {
+      "valid": 11192
+    },
+    "tuned_test": {
+      "valid": 11192
+    }
+  }
+}

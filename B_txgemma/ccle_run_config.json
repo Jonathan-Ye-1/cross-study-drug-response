@@ -1,0 +1,30 @@
+{
+  "source": "GDSC2",
+  "target": "CCLE",
+  "endpoint": "aac",
+  "unit": "fraction_0_1",
+  "model": "google/txgemma-2b-predict",
+  "revision": "6b0eb81135ad9e73c9c18409c03e315a5a23a18f",
+  "runner_sha256": "bca964a93e85698ef150ea8dfb78e24f84520dde16218026bbcbae040fa97356",
+  "table_sha256": "0e9b8b2b290f31bff3dd9b89526be40cae2e7206ff01d2571bb52b789fb396cc",
+  "source_manifest_sha256": "21f94f609790a574af18c61212cb5c8b9d97fcc5d0435d0c59068d6825667cce",
+  "target_manifest_sha256": "3a0b2fd6f12a479b258ea508cf19cb6884b5668c64cb88bbe164e04e0f122cb0",
+  "source_partitions": {
+    "train": 68064,
+    "validation": 16400
+  },
+  "target_partitions": {
+    "test": 9948,
+    "adaptation": 535
+  },
+  "seed": 42,
+  "epochs": 1,
+  "gradient_accumulation_steps": 8,
+  "max_length": 768,
+  "max_new_tokens": 24,
+  "learning_rate": 5e-05,
+  "aac_integer_scale": 1000,
+  "inference_batch": 4,
+  "device": "mps",
+  "torch_version": "2.10.0"
+}
