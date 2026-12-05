@@ -1,0 +1,51 @@
+{
+  "config": {
+    "runner_sha256": "34c2cc8a8b2ac0c7b0ba4e5b93b9cf17f5cdc7107543d5065598d53e4d7d5735",
+    "model": "google/txgemma-2b-predict",
+    "revision": "6b0eb81135ad9e73c9c18409c03e315a5a23a18f",
+    "adapter_sha256": "8e54b622b67f5917087f5e9d8884e905271d5f5f486b2cb1b389190a06b9bf8b",
+    "table_sha256": "0e9b8b2b290f31bff3dd9b89526be40cae2e7206ff01d2571bb52b789fb396cc",
+    "source_manifest_sha256": "21f94f609790a574af18c61212cb5c8b9d97fcc5d0435d0c59068d6825667cce",
+    "validation_ids_sha256": "1f7174ae378f1c7ee3f090053c3ccabe917d88a93fcaa054b17ec2f3c8cd8fb7",
+    "validation_records": 480,
+    "validation_drugs": 30,
+    "beams": 4,
+    "max_new_tokens": 24,
+    "length_penalty": 0,
+    "aac_quantization": 1000,
+    "seed": 42
+  },
+  "metrics": {
+    "paired_records": 480,
+    "paired_drugs": 30,
+    "results": {
+      "greedy": {
+        "coverage": {
+          "valid": 480
+        },
+        "mae": 0.06224554681249999,
+        "rmse": 0.0908070556440716,
+        "overall_spearman": 0.5698646231728288,
+        "mean_per_drug_spearman": 0.05707404174882639,
+        "same_drug_tie_rate_when_labels_differ": 0.4283703912186884,
+        "unique_values": 38
+      },
+      "weighted_beams": {
+        "coverage": {
+          "valid": 480
+        },
+        "mae": 0.06347595289583334,
+        "rmse": 0.09269269139179123,
+        "overall_spearman": 0.5574050026191589,
+        "mean_per_drug_spearman": 0.01432281218188755,
+        "same_drug_tie_rate_when_labels_differ": 0.29777652687869405,
+        "unique_values": 105
+      }
+    },
+    "per_drug_spearman_delta": -0.042751229566938866,
+    "descriptive_drug_bootstrap_interval_95": [
+      -0.13270772939087327,
+      0.04625386352715476
+    ]
+  }
+}

@@ -1,0 +1,299 @@
+{
+  "source_tuned_adaptation_predictions": {
+    "source": "GDSC2",
+    "target": "gCSI",
+    "endpoint": "aac",
+    "unit": "fraction_0_1",
+    "model": "google/txgemma-2b-predict",
+    "revision": "6b0eb81135ad9e73c9c18409c03e315a5a23a18f",
+    "source_manifest_sha256": "21f94f609790a574af18c61212cb5c8b9d97fcc5d0435d0c59068d6825667cce",
+    "target_manifest_sha256": "fe03ac9f847e6c3bb91c2f30dbff822fc39d27f124c7b004f2042d94f9f4f41f",
+    "table_sha256": "0e9b8b2b290f31bff3dd9b89526be40cae2e7206ff01d2571bb52b789fb396cc",
+    "adapter_sha256": "8e54b622b67f5917087f5e9d8884e905271d5f5f486b2cb1b389190a06b9bf8b",
+    "source_training_run_sha256": "a7123491fb78676fd0cfc4b5834eebc4e9899f41c8ad8c541f09f4b8584f1ff8",
+    "source_train_records": 68064,
+    "target_test_records": 11192,
+    "aac_integer_scale": 1000,
+    "inference_batch": 4,
+    "max_new_tokens": 24,
+    "device": "mps",
+    "partition": "adaptation",
+    "target_adaptation_records": 647,
+    "prediction_coverage": {
+      "tuned_adaptation": {
+        "valid": 647
+      }
+    }
+  },
+  "target_lora_run": {
+    "source": "GDSC2",
+    "target": "gCSI",
+    "endpoint": "aac",
+    "unit": "fraction_0_1",
+    "model": "google/txgemma-2b-predict",
+    "revision": "6b0eb81135ad9e73c9c18409c03e315a5a23a18f",
+    "source_manifest_sha256": "21f94f609790a574af18c61212cb5c8b9d97fcc5d0435d0c59068d6825667cce",
+    "target_manifest_sha256": "fe03ac9f847e6c3bb91c2f30dbff822fc39d27f124c7b004f2042d94f9f4f41f",
+    "table_sha256": "0e9b8b2b290f31bff3dd9b89526be40cae2e7206ff01d2571bb52b789fb396cc",
+    "adapter_sha256": "8e54b622b67f5917087f5e9d8884e905271d5f5f486b2cb1b389190a06b9bf8b",
+    "source_training_run_sha256": "a7123491fb78676fd0cfc4b5834eebc4e9899f41c8ad8c541f09f4b8584f1ff8",
+    "source_train_records": 68064,
+    "target_test_records": 11192,
+    "aac_integer_scale": 1000,
+    "inference_batch": 4,
+    "max_new_tokens": 24,
+    "device": "mps",
+    "experiment": "gcsi_target_lora_from_gdsc2_adapter",
+    "runner_sha256": "fc6570b2bfe082bdf3ee889f36c439653611922d256c91b1ffd131bb791565a3",
+    "source_adapter_sha256": "8e54b622b67f5917087f5e9d8884e905271d5f5f486b2cb1b389190a06b9bf8b",
+    "target_adaptation_records": 647,
+    "target_adaptation_cells": 27,
+    "target_test_cells": 500,
+    "adaptation_epochs": 1,
+    "adaptation_learning_rate": 1e-05,
+    "gradient_accumulation_steps": 8,
+    "generation": "greedy",
+    "target_adapter_sha256": "3518a6891d593ac543d1fcb3e59b29fc8e52113f1f3b84976e1d9941f3be23da",
+    "training": {
+      "optimizer_steps": 81,
+      "mps_driver_gib_after_training": 12.943,
+      "trainer_log": [
+        {
+          "loss": 1.5505,
+          "grad_norm": 2.0277814865112305,
+          "learning_rate": 1e-05,
+          "epoch": 0.012364760432766615,
+          "step": 1
+        },
+        {
+          "loss": 1.3735,
+          "grad_norm": 1.4088225364685059,
+          "learning_rate": 7.654320987654322e-06,
+          "epoch": 0.2472952086553323,
+          "step": 20
+        },
+        {
+          "loss": 1.3762,
+          "grad_norm": 0.7315528392791748,
+          "learning_rate": 5.185185185185185e-06,
+          "epoch": 0.4945904173106646,
+          "step": 40
+        },
+        {
+          "loss": 1.3502,
+          "grad_norm": 1.298699975013733,
+          "learning_rate": 2.7160493827160496e-06,
+          "epoch": 0.7418856259659969,
+          "step": 60
+        },
+        {
+          "loss": 1.3426,
+          "grad_norm": 1.1298003196716309,
+          "learning_rate": 2.469135802469136e-07,
+          "epoch": 0.9891808346213292,
+          "step": 80
+        },
+        {
+          "train_runtime": 541.3815,
+          "train_samples_per_second": 1.195,
+          "train_steps_per_second": 0.15,
+          "total_flos": 1493454723932160.0,
+          "train_loss": 1.3614724594869732,
+          "epoch": 1.0,
+          "step": 81
+        }
+      ]
+    },
+    "prediction_coverage": {
+      "target_lora_test": {
+        "valid": 11192
+      }
+    }
+  },
+  "b_comparison": {
+    "test_ids": 11192,
+    "target_lora_coverage": {
+      "valid": 11192
+    },
+    "linear_calibration_fit": {
+      "n_adaptation": 647,
+      "slope": 0.3358126123898202,
+      "intercept": 0.1381867554596975
+    },
+    "overall": {
+      "records": 11192,
+      "results": {
+        "source_mean": {
+          "mae": 0.13657131000200626,
+          "rmse": 0.18842172912008925,
+          "spearman": null,
+          "mean_per_drug_spearman": null,
+          "drugs_with_defined_spearman": 0
+        },
+        "source_lora": {
+          "mae": 0.14767571602296278,
+          "rmse": 0.21084851363194587,
+          "spearman": 0.3075538895877945,
+          "mean_per_drug_spearman": 0.13579327539192704,
+          "drugs_with_defined_spearman": 42
+        },
+        "linear_calibrated": {
+          "mae": 0.13597018062874452,
+          "rmse": 0.1755017913120169,
+          "spearman": 0.3075538895877945,
+          "mean_per_drug_spearman": 0.13579327539192704,
+          "drugs_with_defined_spearman": 42
+        },
+        "target_lora": {
+          "mae": 0.13993812848650816,
+          "rmse": 0.20306060380391433,
+          "spearman": 0.41580683200615604,
+          "mean_per_drug_spearman": 0.13047877227231158,
+          "drugs_with_defined_spearman": 42
+        }
+      }
+    },
+    "exposure_groups": {
+      "drug_unseen__cell_unseen": {
+        "records": 1619,
+        "results": {
+          "source_mean": {
+            "mae": 0.17522015427145457,
+            "rmse": 0.2339366919479777,
+            "spearman": null,
+            "mean_per_drug_spearman": null,
+            "drugs_with_defined_spearman": 0
+          },
+          "source_lora": {
+            "mae": 0.186792118138357,
+            "rmse": 0.24848819433993322,
+            "spearman": 0.5226112256448391,
+            "mean_per_drug_spearman": 0.12152574400773378,
+            "drugs_with_defined_spearman": 15
+          },
+          "linear_calibrated": {
+            "mae": 0.1615077681874348,
+            "rmse": 0.21070638961398908,
+            "spearman": 0.5226112256448391,
+            "mean_per_drug_spearman": 0.12152574400773378,
+            "drugs_with_defined_spearman": 15
+          },
+          "target_lora": {
+            "mae": 0.17270037805188385,
+            "rmse": 0.23553715774681291,
+            "spearman": 0.6430186631314173,
+            "mean_per_drug_spearman": 0.12561154745370234,
+            "drugs_with_defined_spearman": 16
+          }
+        }
+      },
+      "drug_unseen__cell_seen": {
+        "records": 2430,
+        "results": {
+          "source_mean": {
+            "mae": 0.18112282107812724,
+            "rmse": 0.23767695239253517,
+            "spearman": null,
+            "mean_per_drug_spearman": null,
+            "drugs_with_defined_spearman": 0
+          },
+          "source_lora": {
+            "mae": 0.1900101603987652,
+            "rmse": 0.25222703675215025,
+            "spearman": 0.5109568838077125,
+            "mean_per_drug_spearman": 0.1609175055302766,
+            "drugs_with_defined_spearman": 15
+          },
+          "linear_calibrated": {
+            "mae": 0.16709997719483458,
+            "rmse": 0.21426020883313876,
+            "spearman": 0.5109568838077125,
+            "mean_per_drug_spearman": 0.1609175055302766,
+            "drugs_with_defined_spearman": 15
+          },
+          "target_lora": {
+            "mae": 0.17681846821769523,
+            "rmse": 0.24080302862794375,
+            "spearman": 0.6259529744468756,
+            "mean_per_drug_spearman": 0.1258115640352255,
+            "drugs_with_defined_spearman": 16
+          }
+        }
+      },
+      "drug_seen__cell_unseen": {
+        "records": 2900,
+        "results": {
+          "source_mean": {
+            "mae": 0.11270492888851098,
+            "rmse": 0.15482170960248443,
+            "spearman": null,
+            "mean_per_drug_spearman": null,
+            "drugs_with_defined_spearman": 0
+          },
+          "source_lora": {
+            "mae": 0.12517087573310345,
+            "rmse": 0.18548815753544423,
+            "spearman": 0.2860508455574353,
+            "mean_per_drug_spearman": 0.10848714541681494,
+            "drugs_with_defined_spearman": 26
+          },
+          "linear_calibrated": {
+            "mae": 0.11974119159450303,
+            "rmse": 0.15065970664745185,
+            "spearman": 0.2860508455574353,
+            "mean_per_drug_spearman": 0.10848714541681494,
+            "drugs_with_defined_spearman": 26
+          },
+          "target_lora": {
+            "mae": 0.12123091304206896,
+            "rmse": 0.1808963265413264,
+            "spearman": 0.34170900592086223,
+            "mean_per_drug_spearman": 0.11521704750564926,
+            "drugs_with_defined_spearman": 26
+          }
+        }
+      },
+      "drug_seen__cell_seen": {
+        "records": 4243,
+        "results": {
+          "source_mean": {
+            "mae": 0.11262124034419933,
+            "rmse": 0.1550173773107321,
+            "spearman": null,
+            "mean_per_drug_spearman": null,
+            "drugs_with_defined_spearman": 0
+          },
+          "source_lora": {
+            "mae": 0.12388638818477495,
+            "rmse": 0.18372794936689354,
+            "spearman": 0.2968089366157773,
+            "mean_per_drug_spearman": 0.1570038604239096,
+            "drugs_with_defined_spearman": 26
+          },
+          "linear_calibrated": {
+            "mae": 0.11948969707611239,
+            "rmse": 0.1499973425138202,
+            "spearman": 0.2968089366157773,
+            "mean_per_drug_spearman": 0.1570038604239096,
+            "drugs_with_defined_spearman": 26
+          },
+          "target_lora": {
+            "mae": 0.11910136610040066,
+            "rmse": 0.17894323694564032,
+            "spearman": 0.35288008891187667,
+            "mean_per_drug_spearman": 0.14498935503116941,
+            "drugs_with_defined_spearman": 26
+          }
+        }
+      }
+    },
+    "target_minus_source_by_drug": {
+      "paired_drugs": 42,
+      "delta": -0.0053145031196154624,
+      "descriptive_interval_95": [
+        -0.03508501901054052,
+        0.023453644294214166
+      ]
+    }
+  }
+}
