@@ -36,6 +36,8 @@ caffeinate -i python -u B_txgemma/run_aac_gcsi.py --project /path/to/drp-data
 
 The output directory `results/gdsc2-gcsi-aac/` contains both gCSI test prediction files and `run.json`. The [recorded gCSI run](gcsi_run.json) includes the target manifest and adapter checksums. Both prediction files contain 11,192 valid rows matched to the same test IDs.
 
+The [follow-up experiments](followups/README.md) cover gCSI calibration inputs and target LoRA, plus small source-validation comparisons of target encoding and decoding.
+
 ## Score the predictions
 
 The output directory `results/gdsc2-ccle-aac-full/` contains the original-model test predictions, the LoRA-model test and adaptation predictions, `run.json`, and the LoRA adapter. The private team handoff includes the five prediction files for CCLE and gCSI as CSVs with `record_id`, `prediction`, `status`, and `raw_output`, plus the run metadata.

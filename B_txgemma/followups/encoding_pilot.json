@@ -1,0 +1,58 @@
+{
+  "config": {
+    "runner_sha256": "3c43fbb295222166776da65d6b0163f1b9a78a92c4becab370636aa344bbdcc3",
+    "data_sha256": "0e9b8b2b290f31bff3dd9b89526be40cae2e7206ff01d2571bb52b789fb396cc",
+    "source_manifest_sha256": "21f94f609790a574af18c61212cb5c8b9d97fcc5d0435d0c59068d6825667cce",
+    "model": "google/txgemma-2b-predict",
+    "revision": "6b0eb81135ad9e73c9c18409c03e315a5a23a18f",
+    "seed": 42,
+    "train_rows": 1000,
+    "validation_rows": 480,
+    "validation_drugs": 30,
+    "validation_rows_per_drug": 16,
+    "epochs": 1,
+    "learning_rate": 5e-05,
+    "generation": "greedy",
+    "variants": [
+      "standard",
+      "four_digit"
+    ]
+  },
+  "metrics": {
+    "paired_records": 480,
+    "paired_drugs": 30,
+    "results": {
+      "standard": {
+        "coverage": {
+          "valid": 480
+        },
+        "valid_four_digit_outputs": 0,
+        "mae": 0.09736188510416667,
+        "rmse": 0.1416313510088033,
+        "mean_per_drug_spearman": 0.0,
+        "same_drug_tie_rate_when_labels_differ": 1.0,
+        "top_five_value_share": 1.0,
+        "unique_values": 1,
+        "drugs_with_constant_predictions": 30
+      },
+      "four_digit": {
+        "coverage": {
+          "valid": 480
+        },
+        "valid_four_digit_outputs": 480,
+        "mae": 0.1053434515625,
+        "rmse": 0.14854732787845376,
+        "mean_per_drug_spearman": 0.0,
+        "same_drug_tie_rate_when_labels_differ": 1.0,
+        "top_five_value_share": 1.0,
+        "unique_values": 1,
+        "drugs_with_constant_predictions": 30
+      }
+    },
+    "per_drug_spearman_delta_four_digit_minus_standard": 0.0,
+    "descriptive_drug_bootstrap_interval_95": [
+      0.0,
+      0.0
+    ]
+  }
+}
