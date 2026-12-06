@@ -69,8 +69,11 @@ def freeze(path, output, source, seed, targets, inventory_path=None):
                     "adaptation_cells_target_total": len(adaptation_cells),
                 })
     pd.DataFrame(summary).to_csv(output / "test_group_counts.csv", index=False)
+    sha256 = hashlib.sha256()
     with open(path, "rb") as stream:
-        digest = hashlib.file_digest(stream, "sha256").hexdigest()
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            sha256.update(block)
+    digest = sha256.hexdigest()
     (output / "run.json").write_text(json.dumps({
         "status": "candidate",
         "endpoint": data.endpoint.iloc[0],
