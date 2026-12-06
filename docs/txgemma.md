@@ -1,40 +1,21 @@
 # TxGemma workflow
 
-Owner: B. C supplies frozen manifests.
+The completed experiments use TxGemma-2B Predict on the shared AAC benchmark. B ran inference and LoRA training, and C supplied the fixed manifests and scored the predictions. See the [experiment protocol](protocol.md) for the split and evaluation design.
 
-The [Apple Silicon AAC workflow](../B_txgemma/README.md) documents the completed GDSC2 → CCLE and GDSC2 → gCSI runs and their reproducibility inputs.
+## Prepare inputs
 
-The initial scripts use Hugging Face Transformers and PEFT. They have not been validated on a real GPU or downloaded model checkpoint in the initial framework. Run a small source-only pilot before a full experiment. The supplied one-epoch configuration is for that pilot.
+Use the team AAC table at `data/exp2_aac.csv.gz` and C's manifests under `splits/candidate_aac/`. The target is area above the dose–response curve, on a 0–1 scale where higher values mean greater sensitivity. Each prompt uses a drug's SMILES and a cell-line description. The runners train the model to produce an integer from 0 to 1,000 and divide predictions by 1,000 to recover AAC.
 
-## Inputs
+The [Apple Silicon run guide](../B_txgemma/README.md) gives the tested Python and package versions, the pinned model revision, input checksums, and run commands. Accept the model terms and authenticate using the standard Hugging Face login. Keep credentials out of the repository.
 
-Use the audited `ln_ic50` table and the same source manifest as the baseline. Store model access credentials in the local environment or standard Hugging Face login. Never add them to source control.
+## Reproduce source tuning and external inference
 
-```bash
-drp prompts --data data/processed/ic50.csv --split data/processed/source_split.csv --output data/processed/prompts
-python scripts/train_txgemma.py --train data/processed/prompts/train.jsonl --validation data/processed/prompts/validation.jsonl --config configs/txgemma.json --output checkpoints/source
-```
-
-For external inference, create a manifest with target `record_id` values and `partition=test`, then use `drp prompts` with that manifest. Keep the response column for audit, but the inference script reads only the prompt. Fix the model revision with `--revision` for recorded runs.
-
-```bash
-python scripts/predict_txgemma.py --prompts data/processed/prompts/test.jsonl --output results/base_predictions.jsonl
-python scripts/predict_txgemma.py --prompts data/processed/prompts/test.jsonl --adapter checkpoints/source/adapter --output results/tuned_predictions.jsonl
-```
-
-The training loss covers the answer tokens only. Long examples are rejected so the answer is not silently truncated. Record IDs are checked for overlap, while C must additionally audit the cell/drug grouping in the manifest. New target labels must not enter model selection.
+1. Run the [CCLE workflow](../B_txgemma/README.md#reproduce-the-run). It trains LoRA for one epoch on 68,064 GDSC2 pairs and uses 16,400 source validation pairs. Run original and tuned inference on the same 9,948 CCLE test IDs. Save tuned predictions on the 535 adaptation IDs for calibration.
+2. Run the [gCSI workflow](../B_txgemma/README.md#evaluate-on-gcsi) using the same source adapter. Generate original and tuned predictions on the same 11,192 gCSI test IDs.
+3. Follow the [gCSI adaptation and output-pilot guide](../B_txgemma/followups/README.md). Generate source-tuned predictions on the 647 gCSI adaptation IDs for linear calibration. Continue adapting the LoRA weights for one epoch on those same labels, then evaluate on the fixed gCSI test IDs. The two numeric-output pilots use source validation IDs.
 
 ## Evaluation handoff
 
-Join predictions back to target rows using `record_id`, with one-to-one validation. Compute `cell_seen` and `drug_seen` from source training IDs. Report numeric output failures before evaluating the valid predictions. Use the same valid record intersection for paired model comparisons and report how many observations are excluded. A failure rate and conditional error describe different aspects of model performance.
+Align outputs by `record_id` with one prediction per expected test ID. Retain the raw model output and parse status when available. Report finite-prediction coverage and out-of-range counts, then calculate MAE, pooled Spearman, and mean within-drug Spearman. Use the GDSC2 training manifest to define seen and unseen drug and cell-line groups. Report pretraining exposure separately where it can be audited.
 
-The prompt requests ln(IC50) directly. The upstream implementation uses a normalized numeric score in some inputs. Verify label direction and scale when importing upstream data. Derive any transformation only from the allowed training data and invert it before scoring.
-
-## Follow-up tasks
-
-- Verify CUDA, model access, dependencies, and peak memory with a short run.
-- Pin the tested dependency versions and checkpoint revision.
-- Save data and manifest checksums with each run.
-- Audit the original GDSC training exposure.
-- Compare unchanged and source-tuned models before adding target adaptation.
-- Add continued LoRA training on C's fixed adaptation cells after the core comparison works.
+Fit any calibration using the matched adaptation predictions and labels only. Hold out the external test labels for scoring. The [draft evaluation PR](https://github.com/Jonathan-Ye-1/cross-study-drug-response/pull/1) contains the AAC scoring script and its reproduction guide. Inputs and trained adapters are available through the team handoff.

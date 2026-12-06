@@ -10,15 +10,22 @@ Diagonal scores require five outer folds grouped by cell line. Every record for 
 
 The supplied baseline settings are starting values, not verified paper settings. Add exact settings and outer-fold runs after checking the original implementation.
 
-## 2. Modern-model comparison
+## 2. External AAC benchmark
 
-Owners: A and B. C freezes evaluation IDs.
+A prepared the harmonized data and LightGBM baselines, B ran TxGemma, and C fixed the shared record IDs before scoring.
 
-Use a separate compatible endpoint table, initially `ln_ic50`. Fit a new LightGBM baseline on this task. Compare it with TxGemma before and after source fine-tuning on identical target records. Keep the dose-level replication results in a separate table.
+The initial plan considered log-transformed IC50. The completed comparison uses area above the dose–response curve (AAC) because only about 28% of GDSC2 pairs had an IC50 within the tested dose range. AAC is a score from 0 to 1 with higher values indicating greater sensitivity. One record represents one study, cell line, and drug. Experiment 1 retains dose-level growth as a separate endpoint.
 
-Tree models receive expression and molecular descriptors. The initial TxGemma prompts receive SMILES and cell descriptions. Differences between the models can reflect both architecture and input information. Add a metadata/compound-only tree baseline if time permits.
+| Study | Role | Pairs |
+| --- | --- | ---: |
+| GDSC2 | Source training | 68,064 |
+| GDSC2 | Cell-line-held-out source validation | 16,400 |
+| CCLE | Adaptation / external test | 535 / 9,948 |
+| gCSI | Adaptation / external test | 647 / 11,192 |
 
-Validation labels may select checkpoints. Target test labels must not select prompts, hyperparameters, or checkpoints. Repeat main results with fixed recorded seeds after the first complete run.
+Compare LightGBM, the GDSC2 training-mean constant, and original and GDSC2-tuned TxGemma on identical test IDs within each target study. The complete LightGBM pipeline uses molecular fingerprints and gene expression. TxGemma uses SMILES and cell-line descriptions. A description-only LightGBM control retained molecular fingerprints and used the disease, subtype, tissue or lineage, and primary or metastatic fields in place of expression.
+
+Source validation can inform checkpoint selection. Reserve external test labels for scoring. Report coverage, out-of-range predictions, MAE, pooled Spearman, and mean within-drug Spearman. Average within-drug correlations across drugs with defined scores. For paired comparisons, resample the shared drugs with replacement and report the interval as conditional on the fixed splits and training runs.
 
 ## 3. Generalization groups
 
@@ -30,11 +37,13 @@ For TxGemma, distinguish source fine-tuning exposure from known original trainin
 
 ## 4. Target adaptation
 
-Owners: B and C.
+The manifests used seed 42 and allocated about 5% of cell lines in each target study to adaptation. All eligible pairs for those cells went into the adaptation partition. The remaining cells were held out for testing.
 
-Sample about 5% of target cells and retain all their eligible records as adaptation data. Hold out the remaining cells. Compare the unadapted source predictor, a linear output correction, and optional continued LoRA tuning on exactly the same target test rows. Use identical adaptation cell sets across methods and seeds. Log the actual cell and record budget.
+Linear calibration fits a slope and intercept to the adaptation labels and predictions for each model. It was applied to source-tuned TxGemma and LightGBM on both target studies. The target adaptation drug-mean baseline uses the mean AAC for each drug in the adaptation set and falls back to the pooled adaptation mean for drugs absent there. It had no fallback rows in these two studies. This baseline has no within-drug ranking because each drug gets a single prediction.
 
-The calibration command fits only the linear correction. It writes an adaptation manifest and paired before/after predictions. Continued LoRA training must use only the adaptation partition, with any checkpoint selection restricted to that budget or fixed in advance. Report whether source-unseen drugs occur in adaptation data.
+Continued LoRA training used the 647 gCSI adaptation records for one epoch and scored the same 11,192 gCSI test IDs. Every drug in the gCSI subgroup absent from GDSC2 training appeared in the gCSI adaptation set. Those target-LoRA results therefore measure performance on held-out target cells for drugs represented during adaptation.
+
+See the [TxGemma workflow](txgemma.md) and the [draft evaluation PR](https://github.com/Jonathan-Ye-1/cross-study-drug-response/pull/1) for reproduction steps.
 
 ## 5. Optional models and endpoints
 
