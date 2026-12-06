@@ -4,9 +4,21 @@ ECBM E4060 course project on cancer cell lines, external validation, and pretrai
 
 We study whether models trained on one pharmacogenomic screen transfer to another, how performance changes for unfamiliar drugs and cell lines, and whether a small target-study adaptation set improves predictions.
 
-## Project status
+## Completed experiments
 
-The initial framework includes a runnable synthetic example, grouped train/validation splits, tree baselines, subgroup evaluation, linear calibration, and TxGemma prompt preparation and LoRA training entry points. Real datasets and trained models are not included. Scientific results will be added after the data audit and experiments.
+1. **Dose-level replication.** Random Forest and LightGBM reproduced the cross-study performance drop across CTRP, GDSC, CCLE, and gCSI. Mean within-study versus cross-study R² was 0.668 versus 0.170 for Random Forest and 0.661 versus 0.175 for LightGBM.
+2. **External AAC benchmark.** Experiment 2 predicts area above the dose–response curve (AAC, 0–1, higher means more sensitive). Source-trained models used shared GDSC2 training and validation manifests. All models were scored on matched test IDs in CCLE (9,948 pairs) and gCSI (11,192 pairs).
+
+| Method | CCLE test MAE | gCSI test MAE |
+| --- | ---: | ---: |
+| Original TxGemma | 0.4079 | 0.3671 |
+| GDSC2 LoRA | 0.1533 | 0.1477 |
+| GDSC2 training-mean constant | 0.1509 | 0.1366 |
+| LightGBM | 0.1400 | 0.1366 |
+
+The GDSC2 LoRA run improved mean within-drug Spearman on gCSI from 0.067 to 0.136. The paired mean gain was 0.069 (95% drug-bootstrap interval 0.017–0.124), with improved scores for 28 of 42 drugs. CCLE showed no clear gain. Further gCSI tuning raised pooled Spearman from 0.308 to 0.416, while mean within-drug Spearman moved from 0.136 to 0.130. LightGBM scored 0.327 on that within-drug measure.
+
+The target adaptation drug-mean baseline had MAE of 0.0836 on CCLE and 0.0776 on gCSI. It assigns the same prediction to every cell line for a given drug, so its within-drug Spearman is undefined.
 
 ## Work packages
 
@@ -30,7 +42,7 @@ The demo uses generated data and Random Forest. It downloads nothing and writes 
 
 If the required libraries are already installed, `python scripts/drp.py` provides the same commands without an editable package installation.
 
-Install `.[trees]` for LightGBM. Install the matching CUDA build of PyTorch for your machine, then `.[txgemma]` for the optional model workflow. Hugging Face model access and a suitable GPU are needed for TxGemma.
+Install `.[trees]` for the generic LightGBM entry point. The completed TxGemma runs used a separate Apple Silicon environment described below.
 
 ## Repository layout
 
@@ -44,17 +56,16 @@ tests/                   Checks for split and evaluation errors
 results/                 Local outputs, excluded from version control
 ```
 
-## Working with real data
+## Reproduce the AAC benchmark
 
-1. A audits dataset versions, identifiers, response definitions, and units using `data/sources.csv`.
-2. C freezes source training/validation IDs and external evaluation groups.
-3. A prepares one table per compatible response task and runs the tree baselines.
-4. B uses the same record IDs and labels to prepare prompts and fine-tune TxGemma.
-5. C compares models on identical test records and evaluates adaptation on held-out target cells.
+- Read the [experiment protocol](docs/protocol.md) for the source split, external test sets, and metrics.
+- Obtain the harmonized AAC table, fixed split manifests, and any saved predictions from the team handoff. These files and trained weights are distributed separately from this repository.
+- Use the [TxGemma workflow](docs/txgemma.md), the [Apple Silicon runners](B_txgemma/README.md), and the [gCSI adaptation and output pilots](B_txgemma/followups/README.md).
+- The AAC manifest and scoring commands are documented in the [evaluation reproduction guide on the draft evaluation PR](https://github.com/Jonathan-Ye-1/cross-study-drug-response/pull/1). Scoring uses one finite prediction per expected test ID and reports coverage and out-of-range values.
 
-See [the data format](docs/data_format.md), [the experiment protocol](docs/protocol.md), [the TxGemma workflow](docs/txgemma.md), and [team tasks](docs/team.md).
+See also the [data format](docs/data_format.md) and [team tasks](docs/team.md).
 
-## Example commands
+## Synthetic demo commands
 
 After running the demo:
 
