@@ -1,11 +1,11 @@
-# Experiment contract: what A hands over and the points still to agree
+# Experiment contract: what A hands over and what the team settled
 
-Status: draft, 2026-11-29. The split, the prediction format and the scoring belong to C's evaluation workflow; this file only records what A delivers into it and the open decisions. Items marked ⏳ need the whole team.
+Status: settled, 2026-12-06. The split, the prediction format and the scoring belong to C's evaluation workflow (`scripts/prepare_a_manifest.py`, `scripts/score_aac.py`, `scripts/C_AAC_REPRODUCTION.md`); this file records what A delivers into it and the decisions the team took (section 5).
 
-## 1. Prediction target ⏳ (whole team)
+## 1. Prediction target
 
 - A delivers two tables, so either choice works: `exp2_aac.csv.gz` (endpoint `aac`, unit `fraction_0_1`) and `exp2_ln_ic50.csv.gz` (endpoint `ln_ic50`, unit `ln(uM)`).
-- A's suggestion is **AAC**. Range 0-1, **higher = more sensitive** (area *above* the dose-response curve). The review and the reference implementation use AUDRC (area *under* the curve): AUDRC = 1 − AAC on the same scale, so its direction is opposite. Write the direction into every table and figure.
+- The team chose **AAC** (A's suggestion). Range 0-1, **higher = more sensitive** (area *above* the dose-response curve). The review and the reference implementation use AUDRC (area *under* the curve): AUDRC = 1 − AAC on the same scale, so its direction is opposite. Write the direction into every table and figure.
 - Why: only 28% of GDSC2 pairs have an IC50 inside the tested dose range, 25% are extrapolations and 46% have no IC50, and whether IC50 is missing depends on the response itself (insensitive pairs have none). Cost: no cell-by-cell comparison with the review's GDSC1 ln(IC50) table, only a qualitative one.
 
 ## 2. What A delivers
@@ -38,11 +38,14 @@ Rules for the tables:
 - A matched record may have been seen in pretraining; an unmatched record has **unknown** exposure, not "unseen".
 - Documented share of pairs per study: GDSC2 77%, gCSI 55%, CCLE 42%, CTRPv2 13%, PRISM 7%.
 
-## 5. Open points ⏳
+## 5. Decisions (settled 2026-12-05)
 
-| point | options |
+| point | decision |
 |---|---|
-| target | AAC (suggested) or ln(IC50) |
-| TxGemma outputs that cannot be parsed | (a) drop those records for every model, (b) retry a fixed number of times, then drop, (c) allow missing predictions in scoring and report the count. Whatever is chosen, report the failure rate per run and compare models on the same records |
-| 5% adaptation cells | select them once, with one function, before any prediction, so the linear correction and LoRA adaptation use the same cells |
-| metrics for the 5% adaptation experiment | a global linear correction y = a·pred + b cannot change any Spearman (global or per drug), only MAE and R². In A's check, adding a per-drug offset raised global Spearman from 0.12-0.23 to 0.65-0.79 but left per-drug Spearman unchanged. Decide which metrics the adaptation results are reported with, whether a per-drug correction is a second baseline, and whether the comparison table gets per-drug metrics and the drug-mean baseline |
+| target | AAC, 0-1, higher = more sensitive. The ln(IC50) table stays in the package but was not modeled |
+| source and targets | GDSC2 as source (68,064 training and 16,400 validation pairs, validation on held-out cell lines); CCLE and gCSI as external tests. Split manifests also exist for CTRPv2 and PRISM, but no model was run on them |
+| split | C's frozen manifests, seed 42; about 5% of each target study's cell lines form the adaptation set (CCLE 535 pairs, gCSI 647), the rest is the test set (CCLE 9,948, gCSI 11,192) |
+| TxGemma outputs that cannot be parsed | scoring requires one finite prediction for every expected ID; out-of-range values are reported and scored without clipping |
+| 5% adaptation cells | selected once in the manifests; the linear correction, the per-drug adaptation mean and the gCSI target LoRA all use the same cells |
+| metrics | MAE, R², pooled Spearman, mean within-drug Spearman (primary for ranking) and the share of drugs with within-drug Spearman > 0.5, overall and for the four seen / unseen groups; paired bootstrap over drugs for model differences |
+| baselines in the comparison table | GDSC2 training-mean constant, per-drug mean of the adaptation set, and a linear correction for both LightGBM and TxGemma |

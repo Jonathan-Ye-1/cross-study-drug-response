@@ -1,0 +1,6 @@
+evaluation_set,metric,pairs,drugs,txgemma_gdsc2_lora,lightgbm_description_fields,lightgbm_expression,gdsc2_vs_target_measurement
+"gCSI test, all pairs",mean within-drug Spearman,11192,42,0.136,0.225,0.327,
+"gCSI test, pairs also measured in GDSC2 whose cell line was not in GDSC2 training",mean within-drug Spearman,828,22,0.033,0.176,0.235,0.364
+"CCLE test, all pairs",mean within-drug Spearman,9948,23,0.046,0.193,0.263,
+"CCLE test, pairs also measured in GDSC2 whose cell line was not in GDSC2 training",mean within-drug Spearman,724,12,0.034,0.16,0.241,0.321
+"GDSC2 validation, held-out cell lines in the source study",mean within-drug Spearman,16400,163,,0.234,0.241,

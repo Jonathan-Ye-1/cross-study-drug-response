@@ -104,7 +104,7 @@ The split is frozen by C. `scripts/make_splits.py`, `scripts/exp2_lgbm.py` and `
 - **Drugs → DRUG_KEY**: union-find over two rules, applied across all studies. Same InChIKey connectivity block (first 14 characters, ignores salts/stereo), **or** same cleaned name (upper case, letters and digits only; names shorter than 4 characters and NSC numbers are not used). When an InChIKey is missing it is computed from the SMILES with RDKit.
 - Pairs whose drug has no parsable SMILES or whose cell line has no RNA-seq are removed; counts at every step are in `logs/exp2_counts.csv`.
 
-## Response metric: please agree on this together
+## Response metric: why the team chose AAC
 
 How often IC50 lies inside the tested dose range (CTRPv2, PRISM, NCI-60 rows: raw-row audit in `logs/metric_audit.csv`; GDSC2, gCSI, CCLE rows: pair level, from `IC50_IN_RANGE` in `logs/exp2_counts.csv`):
 
@@ -173,6 +173,25 @@ R², ours (Xia), rows = train, columns = test:
 
 Settings: features = 942 genes + 1,024 PFP bits + LOG_CONC; each study subsampled to ≤ 200,000 rows (LightGBM) / ≤ 100,000 rows (RF), seed 0; diagonal = 5-fold GroupKFold by cell line; LightGBM trees = min(400, 4 × number of training drugs).
 
+## Experiment 2 controls on the frozen split (2026-12-05)
+
+Both run on C's frozen manifests (`candidate_aac/`), with the settings of `scripts/lgbm_on_manifest.py`.
+
+- **Description-only control** (`scripts/lgbm_description_control.py`): LightGBM with the cell line described only by the four fields the TxGemma prompt description is built from (primary_disease, Subtype, lineage, primary_or_metastasis; 178 one-hot columns) plus the Morgan fingerprint. No gene expression, no cell-line name or ID. Best iteration 953.
+- **Matched-pair reference** (`scripts/control_summary.py`): on test pairs that GDSC2 also measured and whose cell line was not in GDSC2 training, GDSC2's own AAC is scored against the target study's AAC, next to the models on the same pairs. Only drugs with at least 10 such pairs are used. This is a subset of the test set, not the whole of it.
+
+`results/control_description_only_within_drug_spearman.csv` (mean within-drug Spearman):
+
+| evaluation set | pairs | drugs | TxGemma GDSC2 LoRA | LightGBM, description fields | LightGBM, expression | GDSC2 vs target measurement |
+|---|---|---|---|---|---|---|
+| gCSI test, all pairs | 11,192 | 42 | 0.136 | 0.225 | 0.327 | |
+| gCSI test, matched subset | 828 | 22 | 0.033 | 0.176 | 0.235 | 0.364 |
+| CCLE test, all pairs | 9,948 | 23 | 0.046 | 0.193 | 0.263 | |
+| CCLE test, matched subset | 724 | 12 | 0.034 | 0.160 | 0.241 | 0.321 |
+| GDSC2 validation, held-out cell lines | 16,400 | 163 | | 0.234 | 0.241 | |
+
+TxGemma columns use B's GDSC2 LoRA test predictions (`tuned_ccle_test.csv`, `tuned_gcsi_test.csv`).
+
 ## Rebuild
 
 ```bash
@@ -196,6 +215,10 @@ python scripts/export_table.py                  # modeling tables -> processed/e
 mkdir -p raw/tdc && for p in gdsc1:4165726 gdsc2:4165727; do curl -sL "https://dataverse.harvard.edu/api/access/datafile/${p#*:}" -o raw/tdc/${p%%:*}.pkl; done
 python scripts/build_pretraining_inventory.py   # -> processed/pretraining/tdc_gdsc_inventory.csv
 python scripts/lgbm_on_manifest.py --data processed/exp2_table/exp2_aac.csv.gz --source-split <csv> --target-split <csv> --out <dir>
+python scripts/lgbm_description_control.py --data processed/exp2_table/exp2_aac.csv.gz --source-split <source csv> --target-split <ccle csv> <gcsi csv> --out <control dir>
+python scripts/control_summary.py --data processed/exp2_table/exp2_aac.csv.gz --splits <manifest dir> --lightgbm gCSI=<csv> CCLE=<csv> --control <control dir> \
+    --txgemma gCSI=<csv> CCLE=<csv> --lightgbm-source <csv> --out results/control_description_only_within_drug_spearman.csv
+# --lightgbm-source: run lgbm_on_manifest.py with the source split as --target-split; only its validation rows are read
 # internal check only: make_splits.py --version v2, exp2_lgbm.py, evaluate.py --baselines, evaluate.py <preds>
 # scripts/audit_metrics.py needs processed/pset_csv/ (902 MB, not in the Drive package): run the export_pset.R loop first
 ```
