@@ -1,0 +1,18 @@
+{
+  "model": "cell_only",
+  "best_epoch": 10,
+  "validation_mean_spearman": 0.27523702349294354,
+  "validation_fold_spearman": [
+    0.2541281306384979,
+    0.29849900850938393,
+    0.2730839313309487
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "regressor_parameters": 166529,
+  "train_rows": 68064,
+  "predictions": "arithmetic mean of three prespecified refit seeds"
+}

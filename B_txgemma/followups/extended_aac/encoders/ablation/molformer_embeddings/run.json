@@ -1,0 +1,14 @@
+{
+  "model": "ibm-research/MoLFormer-XL-both-10pct",
+  "revision": "7b12d946c181a37f6012b9dc3b002275de070314",
+  "aac_sha256": "0e9b8b2b290f31bff3dd9b89526be40cae2e7206ff01d2571bb52b789fb396cc",
+  "shape": [
+    1827,
+    768
+  ],
+  "native_token_limit": 202,
+  "long_smiles_chunked": 14,
+  "unknown_token_drugs": 5,
+  "pooling": "mean non-special token states, token-weighted across chunks",
+  "seconds": 12.93
+}

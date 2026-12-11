@@ -1,0 +1,18 @@
+{
+  "model": "molformer",
+  "best_epoch": 7,
+  "validation_mean_spearman": 0.2769076767241406,
+  "validation_fold_spearman": [
+    0.25977642083302077,
+    0.29335605017770694,
+    0.27759055916169395
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "regressor_parameters": 191105,
+  "train_rows": 68064,
+  "predictions": "arithmetic mean of three prespecified refit seeds"
+}

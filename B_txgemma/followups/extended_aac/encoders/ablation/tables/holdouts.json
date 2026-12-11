@@ -1,0 +1,23 @@
+{
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "holdout_sizes": [
+    {
+      "fit": 55234,
+      "heldout": 12830
+    },
+    {
+      "fit": 54032,
+      "heldout": 14032
+    },
+    {
+      "fit": 54776,
+      "heldout": 13288
+    }
+  ],
+  "aac_sha256": "0e9b8b2b290f31bff3dd9b89526be40cae2e7206ff01d2571bb52b789fb396cc",
+  "expression_sha256": "40a02f7f30a9f764eb4da1fcbb1d0c78beac092726af16cfcb5f4320561aeed2"
+}

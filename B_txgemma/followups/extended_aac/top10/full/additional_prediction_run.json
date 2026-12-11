@@ -1,0 +1,25 @@
+{
+  "xgboost_version": "3.4.1",
+  "params": {
+    "objective": "rank:ndcg",
+    "tree_method": "hist",
+    "max_depth": 5,
+    "max_bin": 128,
+    "eta": 0.06,
+    "subsample": 0.8,
+    "colsample_bytree": 0.3,
+    "seed": 42,
+    "nthread": 6,
+    "lambdarank_pair_method": "mean",
+    "lambdarank_num_pair_per_sample": 8,
+    "disable_default_eval_metric": true
+  },
+  "test_records": {
+    "CCLE": 9948,
+    "gCSI": 11192,
+    "CTRPv2": 338638
+  },
+  "source_split_sha256": "21f94f609790a574af18c61212cb5c8b9d97fcc5d0435d0c59068d6825667cce",
+  "prediction_type": "ranking_score",
+  "seconds": 1.31
+}

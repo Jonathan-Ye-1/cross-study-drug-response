@@ -1,0 +1,110 @@
+{
+  "mode": "frozen_encoder_with_expression_and_ranking",
+  "model": "DeepChem/ChemBERTa-77M-MLM",
+  "revision": "ed8a5374f2024ec8da53760af91a33fb8f6a15ff",
+  "seed": 42,
+  "aac_sha256": "0e9b8b2b290f31bff3dd9b89526be40cae2e7206ff01d2571bb52b789fb396cc",
+  "device": "cpu",
+  "train_rows": 68064,
+  "validation_rows": 16400,
+  "target_rows": {
+    "CCLE": 9948,
+    "gCSI": 11192,
+    "CTRPv2": 338638,
+    "PRISM": 609125
+  },
+  "learning_rate": 0.001,
+  "batch_size": 256,
+  "loss": "mean squared error + weighted within-drug pairwise logistic loss",
+  "ranking_weight": 0.05,
+  "ranking_temperature": 0.1,
+  "regressor_parameters": 166529,
+  "best_epoch": 12,
+  "validation_history": [
+    {
+      "epoch": 1,
+      "within_drug_spearman": 0.12035950339444397,
+      "mae": 0.0697362299847625,
+      "drugs": 163,
+      "ordered_training_pairs": 66618
+    },
+    {
+      "epoch": 2,
+      "within_drug_spearman": 0.10755043639435426,
+      "mae": 0.06604951640801986,
+      "drugs": 163,
+      "ordered_training_pairs": 66561
+    },
+    {
+      "epoch": 3,
+      "within_drug_spearman": 0.11638461184204744,
+      "mae": 0.06366531871606404,
+      "drugs": 163,
+      "ordered_training_pairs": 66563
+    },
+    {
+      "epoch": 4,
+      "within_drug_spearman": 0.1242022780461157,
+      "mae": 0.06609253539941858,
+      "drugs": 163,
+      "ordered_training_pairs": 66609
+    },
+    {
+      "epoch": 5,
+      "within_drug_spearman": 0.11323942129268609,
+      "mae": 0.06260925609446723,
+      "drugs": 163,
+      "ordered_training_pairs": 66559
+    },
+    {
+      "epoch": 6,
+      "within_drug_spearman": 0.12438035428942992,
+      "mae": 0.06261905834798918,
+      "drugs": 163,
+      "ordered_training_pairs": 66567
+    },
+    {
+      "epoch": 7,
+      "within_drug_spearman": 0.16094730836324722,
+      "mae": 0.06175555257029874,
+      "drugs": 163,
+      "ordered_training_pairs": 66584
+    },
+    {
+      "epoch": 8,
+      "within_drug_spearman": 0.15027615707856773,
+      "mae": 0.06217214206382413,
+      "drugs": 163,
+      "ordered_training_pairs": 66553
+    },
+    {
+      "epoch": 9,
+      "within_drug_spearman": 0.1431842149845441,
+      "mae": 0.061035669850260495,
+      "drugs": 163,
+      "ordered_training_pairs": 66564
+    },
+    {
+      "epoch": 10,
+      "within_drug_spearman": 0.14813569791441056,
+      "mae": 0.06164561922148771,
+      "drugs": 163,
+      "ordered_training_pairs": 66610
+    },
+    {
+      "epoch": 11,
+      "within_drug_spearman": 0.14501278893438563,
+      "mae": 0.06304944131338973,
+      "drugs": 163,
+      "ordered_training_pairs": 66579
+    },
+    {
+      "epoch": 12,
+      "within_drug_spearman": 0.16734775232927926,
+      "mae": 0.06071797912728891,
+      "drugs": 163,
+      "ordered_training_pairs": 66582
+    }
+  ],
+  "seconds": 14.26
+}

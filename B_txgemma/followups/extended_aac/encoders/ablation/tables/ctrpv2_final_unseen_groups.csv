@@ -1,0 +1,15 @@
+study,drug_group,model,test_records,test_drugs,mean_per_drug_spearman
+CTRPv2,unseen_single_agent,LightGBM_A,259817,425,0.1578960910174149
+CTRPv2,unseen_single_agent,LightGBM_drugblind,259817,425,0.1846636761412128
+CTRPv2,unseen_single_agent,cell_only,259817,425,0.1853968730843798
+CTRPv2,unseen_single_agent,morgan,259817,425,0.16995245312856516
+CTRPv2,unseen_single_agent,morgan384,259817,425,0.16124366889404806
+CTRPv2,unseen_single_agent,chemberta,259817,425,0.13940490354831744
+CTRPv2,unseen_single_agent,molformer,259817,425,0.14009807034047714
+CTRPv2,unseen_combination,LightGBM_A,33820,49,0.41275151543602373
+CTRPv2,unseen_combination,LightGBM_drugblind,33820,49,0.2407040054902583
+CTRPv2,unseen_combination,cell_only,33820,49,0.2431205256386065
+CTRPv2,unseen_combination,morgan,33820,49,0.2906628926882705
+CTRPv2,unseen_combination,morgan384,33820,49,0.29813365027913963
+CTRPv2,unseen_combination,chemberta,33820,49,0.2649579115972604
+CTRPv2,unseen_combination,molformer,33820,49,0.2760912196870072
