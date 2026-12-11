@@ -1,0 +1,48 @@
+{
+  "model": "DeepChem/ChemBERTa-77M-MLM",
+  "revision": "ed8a5374f2024ec8da53760af91a33fb8f6a15ff",
+  "mode": "last_layer_finetuned",
+  "device": "cpu",
+  "seed": 42,
+  "epochs": 3,
+  "batch_size": 64,
+  "train_records": 68064,
+  "validation_records": 16400,
+  "target_records": {
+    "CCLE": 9948,
+    "gCSI": 11192,
+    "CTRPv2": 338638,
+    "PRISM": 609125
+  },
+  "encoder_lr": 1e-05,
+  "regressor_lr": 0.0001,
+  "warm_start_epoch": 9,
+  "trainable_encoder_parameters": 950096,
+  "aac_sha256": "0e9b8b2b290f31bff3dd9b89526be40cae2e7206ff01d2571bb52b789fb396cc",
+  "expression_sha256": "40a02f7f30a9f764eb4da1fcbb1d0c78beac092726af16cfcb5f4320561aeed2",
+  "best_epoch": 2,
+  "validation_history": [
+    {
+      "epoch": 1,
+      "within_drug_spearman": 0.14675062559270677,
+      "mae": 0.060597355877361744,
+      "scored_drugs": 163,
+      "seconds": 103.9
+    },
+    {
+      "epoch": 2,
+      "within_drug_spearman": 0.1470808313692981,
+      "mae": 0.060363966454853035,
+      "scored_drugs": 163,
+      "seconds": 103.99
+    },
+    {
+      "epoch": 3,
+      "within_drug_spearman": 0.14633547941474978,
+      "mae": 0.06119510422066362,
+      "scored_drugs": 163,
+      "seconds": 104.34
+    }
+  ],
+  "seconds": 318.03
+}

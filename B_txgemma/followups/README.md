@@ -27,3 +27,5 @@ caffeinate -i python -u B_txgemma/run_aac_decode_pilot.py --project /path/to/drp
 The pilots write run records and validation predictions into `results/gdsc2-encoding-pilot/` and `results/gdsc2-decoding-pilot/`. Any undefined drug-level rank correlation from constant predictions is scored as zero for these paired source-validation pilots.
 
 The [full-scale AAC model comparison](aac_model_comparison/README.md) covers direct numeric TxGemma and Qwen3-1.7B, with the frozen CCLE and gCSI results and reproduction commands.
+
+The [extended AAC experiments](extended_aac/README.md) cover the encoder comparisons, multisource training controls, and XGBoost top-10% screening.

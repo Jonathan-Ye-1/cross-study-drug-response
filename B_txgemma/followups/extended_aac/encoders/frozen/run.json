@@ -1,0 +1,95 @@
+{
+  "mode": "frozen_encoder_with_expression",
+  "model": "DeepChem/ChemBERTa-77M-MLM",
+  "revision": "ed8a5374f2024ec8da53760af91a33fb8f6a15ff",
+  "seed": 42,
+  "aac_sha256": "0e9b8b2b290f31bff3dd9b89526be40cae2e7206ff01d2571bb52b789fb396cc",
+  "device": "cpu",
+  "train_rows": 68064,
+  "validation_rows": 16400,
+  "target_rows": {
+    "CCLE": 9948,
+    "gCSI": 11192,
+    "CTRPv2": 338638,
+    "PRISM": 609125
+  },
+  "learning_rate": 0.001,
+  "batch_size": 256,
+  "loss": "mean squared error",
+  "best_epoch": 9,
+  "validation_history": [
+    {
+      "epoch": 1,
+      "within_drug_spearman": 0.11463693352014341,
+      "mae": 0.06841682298182573,
+      "drugs": 163
+    },
+    {
+      "epoch": 2,
+      "within_drug_spearman": 0.11463408734804384,
+      "mae": 0.06436598699364525,
+      "drugs": 163
+    },
+    {
+      "epoch": 3,
+      "within_drug_spearman": 0.12473278097371603,
+      "mae": 0.06416797058239587,
+      "drugs": 163
+    },
+    {
+      "epoch": 4,
+      "within_drug_spearman": 0.12126098224491998,
+      "mae": 0.06603466971518249,
+      "drugs": 163
+    },
+    {
+      "epoch": 5,
+      "within_drug_spearman": 0.1273655350451741,
+      "mae": 0.0614931135455233,
+      "drugs": 163
+    },
+    {
+      "epoch": 6,
+      "within_drug_spearman": 0.1233295259497312,
+      "mae": 0.06255135135418961,
+      "drugs": 163
+    },
+    {
+      "epoch": 7,
+      "within_drug_spearman": 0.13706608574113177,
+      "mae": 0.06105078272709433,
+      "drugs": 163
+    },
+    {
+      "epoch": 8,
+      "within_drug_spearman": 0.13517876055660244,
+      "mae": 0.060999276881921936,
+      "drugs": 163
+    },
+    {
+      "epoch": 9,
+      "within_drug_spearman": 0.15159555746699716,
+      "mae": 0.06138110809507249,
+      "drugs": 163
+    },
+    {
+      "epoch": 10,
+      "within_drug_spearman": 0.14639331865675126,
+      "mae": 0.06043441614564885,
+      "drugs": 163
+    },
+    {
+      "epoch": 11,
+      "within_drug_spearman": 0.11884462245559196,
+      "mae": 0.06199025828188772,
+      "drugs": 163
+    },
+    {
+      "epoch": 12,
+      "within_drug_spearman": 0.1471892907238002,
+      "mae": 0.06229136624680898,
+      "drugs": 163
+    }
+  ],
+  "seconds": 14.34
+}

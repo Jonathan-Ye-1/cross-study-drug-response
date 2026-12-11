@@ -1,0 +1,37 @@
+{
+  "model": "DeepChem/ChemBERTa-77M-MLM",
+  "revision": "ed8a5374f2024ec8da53760af91a33fb8f6a15ff",
+  "weights_sha256": "95571af26b61ba8d56b9d61ff108b5c9afe96fd69ea3cbd1901d9421e3d2dd6d",
+  "aac_sha256": "0e9b8b2b290f31bff3dd9b89526be40cae2e7206ff01d2571bb52b789fb396cc",
+  "mode": "complete",
+  "coverage_before_smoke_limit": {
+    "CCLE": {
+      "records": 10483,
+      "drugs": 23
+    },
+    "CTRPv2": {
+      "records": 357125,
+      "drugs": 543
+    },
+    "GDSC2": {
+      "records": 84464,
+      "drugs": 163
+    },
+    "PRISM": {
+      "records": 642321,
+      "drugs": 1432
+    },
+    "gCSI": {
+      "records": 11839,
+      "drugs": 42
+    }
+  },
+  "embedding_rows": 1827,
+  "embedding_columns": 384,
+  "seconds": 5.22,
+  "device": "cpu",
+  "max_tokens": 454,
+  "unknown_token_drugs": 0,
+  "token_sequences_shared_by_distinct_smiles": 1,
+  "pooling": "mean of final hidden features over non-padding, non-special tokens"
+}

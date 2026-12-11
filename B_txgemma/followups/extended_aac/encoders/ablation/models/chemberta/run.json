@@ -1,0 +1,18 @@
+{
+  "model": "chemberta",
+  "best_epoch": 12,
+  "validation_mean_spearman": 0.2815470265219392,
+  "validation_fold_spearman": [
+    0.2623063969251572,
+    0.29894114254178944,
+    0.28339354009887086
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "regressor_parameters": 166529,
+  "train_rows": 68064,
+  "predictions": "arithmetic mean of three prespecified refit seeds"
+}

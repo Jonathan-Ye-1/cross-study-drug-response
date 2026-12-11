@@ -1,0 +1,18 @@
+{
+  "model": "morgan384",
+  "best_epoch": 10,
+  "validation_mean_spearman": 0.2783571894391226,
+  "validation_fold_spearman": [
+    0.2629993860199263,
+    0.2890687314167425,
+    0.28300345088069884
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "regressor_parameters": 166529,
+  "train_rows": 68064,
+  "predictions": "arithmetic mean of three prespecified refit seeds"
+}

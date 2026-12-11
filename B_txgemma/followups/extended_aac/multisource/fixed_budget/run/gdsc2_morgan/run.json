@@ -1,0 +1,43 @@
+{
+  "arm": "gdsc2_morgan",
+  "mode": "gdsc2",
+  "reads_drug": true,
+  "epochs": 6,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "batch_size": 256,
+  "lr": 0.001,
+  "train_rows_per_epoch": 68064,
+  "training_pool_records": {
+    "GDSC2": 68064,
+    "CTRPv2": 0
+  },
+  "trainable_parameters": 207489,
+  "unique_training_exposure": [
+    {
+      "seed": 42,
+      "unique_gdsc2_rows": 68064,
+      "unique_ctrpv2_rows": 0
+    },
+    {
+      "seed": 43,
+      "unique_gdsc2_rows": 68064,
+      "unique_ctrpv2_rows": 0
+    },
+    {
+      "seed": 44,
+      "unique_gdsc2_rows": 68064,
+      "unique_ctrpv2_rows": 0
+    }
+  ],
+  "test_records": {
+    "CCLE": 9948,
+    "gCSI": 11192,
+    "PRISM": 609125
+  },
+  "fixed_epoch_count_from_previous_gdsc2_morgan_validation": 6,
+  "seconds_elapsed": 12.93
+}

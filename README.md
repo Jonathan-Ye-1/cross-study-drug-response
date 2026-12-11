@@ -22,6 +22,8 @@ The target adaptation drug-mean baseline had MAE of 0.0836 on CCLE and 0.0776 on
 
 Two supplementary runs compared direct numeric TxGemma and Qwen3-1.7B on the same CCLE and gCSI tests. See the [results and reproduction guide](B_txgemma/followups/aac_model_comparison/README.md).
 
+The [extended AAC experiments](B_txgemma/followups/extended_aac/README.md) document the ChemBERTa and MoLFormer comparisons, multisource training, and XGBoost top-10% screening.
+
 ## Work packages
 
 | Member | Responsibility | Deliverables |

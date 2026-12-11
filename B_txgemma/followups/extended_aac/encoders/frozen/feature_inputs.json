@@ -1,0 +1,11 @@
+{
+  "source": "A_exp2_features_20261208",
+  "sha256": {
+    "cell_lincs978_log2cpm.parquet": "40a02f7f30a9f764eb4da1fcbb1d0c78beac092726af16cfcb5f4320561aeed2",
+    "drug_morgan1024.parquet": "5ef5bdfbd9cd690c4d38b4054ce3d7726d74d16c5beb0bb4f069a38ef20334aa"
+  },
+  "features_used": [
+    "cell_lincs978_log2cpm.parquet",
+    "ChemBERTa frozen SMILES embeddings"
+  ]
+}

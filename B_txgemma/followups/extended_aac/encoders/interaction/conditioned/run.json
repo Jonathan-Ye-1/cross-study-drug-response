@@ -1,0 +1,105 @@
+{
+  "architecture": "conditioned",
+  "encoder": "DeepChem/ChemBERTa-77M-MLM",
+  "encoder_frozen": true,
+  "regressor_parameters": 166529,
+  "seed": 42,
+  "loss": "mean squared error",
+  "batch_size": 256,
+  "learning_rate": 0.001,
+  "source_drug_holdout_fraction": 0.2,
+  "model_selection_train_records": 54915,
+  "model_selection_validation_records": 13149,
+  "model_selection_train_drugs": 130,
+  "model_selection_validation_drugs": 33,
+  "refit_train_records": 68064,
+  "best_validation": {
+    "epoch": 10,
+    "within_drug_spearman": 0.27281768867688183,
+    "mae": 0.08437066510860314,
+    "drugs_scored": 33
+  },
+  "validation_history": [
+    {
+      "epoch": 1,
+      "within_drug_spearman": 0.2009117175712182,
+      "mae": 0.08293468294396247,
+      "drugs_scored": 33
+    },
+    {
+      "epoch": 2,
+      "within_drug_spearman": 0.2342989223998375,
+      "mae": 0.08285291971413011,
+      "drugs_scored": 33
+    },
+    {
+      "epoch": 3,
+      "within_drug_spearman": 0.23972770481107586,
+      "mae": 0.08286582676205431,
+      "drugs_scored": 33
+    },
+    {
+      "epoch": 4,
+      "within_drug_spearman": 0.24748948392038708,
+      "mae": 0.08226745204499006,
+      "drugs_scored": 33
+    },
+    {
+      "epoch": 5,
+      "within_drug_spearman": 0.2491763410036894,
+      "mae": 0.08230364367137102,
+      "drugs_scored": 33
+    },
+    {
+      "epoch": 6,
+      "within_drug_spearman": 0.24191836929899466,
+      "mae": 0.08257110637799565,
+      "drugs_scored": 33
+    },
+    {
+      "epoch": 7,
+      "within_drug_spearman": 0.254687359790171,
+      "mae": 0.08355313811088154,
+      "drugs_scored": 33
+    },
+    {
+      "epoch": 8,
+      "within_drug_spearman": 0.2652921298133468,
+      "mae": 0.0827964737206676,
+      "drugs_scored": 33
+    },
+    {
+      "epoch": 9,
+      "within_drug_spearman": 0.2665641347649976,
+      "mae": 0.08247396595408492,
+      "drugs_scored": 33
+    },
+    {
+      "epoch": 10,
+      "within_drug_spearman": 0.27281768867688183,
+      "mae": 0.08437066510860314,
+      "drugs_scored": 33
+    },
+    {
+      "epoch": 11,
+      "within_drug_spearman": 0.2655750801260631,
+      "mae": 0.08307360117272901,
+      "drugs_scored": 33
+    },
+    {
+      "epoch": 12,
+      "within_drug_spearman": 0.2706338044374279,
+      "mae": 0.08292220872129184,
+      "drugs_scored": 33
+    }
+  ],
+  "target_records": {
+    "CCLE": 9948,
+    "gCSI": 11192,
+    "CTRPv2": 338638,
+    "PRISM": 609125
+  },
+  "aac_sha256": "0e9b8b2b290f31bff3dd9b89526be40cae2e7206ff01d2571bb52b789fb396cc",
+  "expression_sha256": "40a02f7f30a9f764eb4da1fcbb1d0c78beac092726af16cfcb5f4320561aeed2",
+  "seconds": 11.06
+}
