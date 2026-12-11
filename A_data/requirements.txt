@@ -6,6 +6,7 @@ pyarrow==24.0.0
 scipy==1.15.3
 scikit-learn==1.6.1
 lightgbm==4.7.0
+catboost==1.2.10
 rdkit==2026.09.2
 matplotlib==3.11.0
 ai4clinic==0.1.2        # per-drug metrics in evaluate.py, as in the review (installs torch)

@@ -23,7 +23,7 @@ A_data/
   figures/         slide figures
 ```
 
-Python packages: `requirements.txt` (pandas 2.3.2, numpy 2.2.6, pyarrow 24.0.0, scikit-learn 1.6.1, lightgbm 4.7.0, rdkit 2026.09.2, matplotlib 3.11.0, ai4clinic 0.1.2).
+Python packages: `requirements.txt` (pandas 2.3.2, numpy 2.2.6, pyarrow 24.0.0, scikit-learn 1.6.1, lightgbm 4.7.0, catboost 1.2.10, rdkit 2026.09.2, matplotlib 3.11.0, ai4clinic 0.1.2).
 Only pandas + pyarrow are needed to read the data files.
 
 ## Experiment 1: Xia et al. 2022 replication (dose-level growth)
@@ -192,6 +192,41 @@ Both run on C's frozen manifests (`candidate_aac/`), with the settings of `scrip
 
 TxGemma columns use B's GDSC2 LoRA test predictions (`tuned_ccle_test.csv`, `tuned_gcsi_test.csv`).
 
+## Experiment 2 extension: four target studies, drug-blind control, CatBoost (2026-12-08)
+
+After the presentation the frozen-split comparison was extended to CTRPv2 and PRISM and to more models. Everything reads C's `candidate_aac/` manifests and trains on the same 68,064 GDSC2 records (16,400 validation records). Every test record of the four target studies has an expression row and a fingerprint row, so no record is dropped.
+
+- **LightGBM on CTRPv2 and PRISM** (`scripts/lgbm_on_manifest.py`, unchanged): the GDSC2 model of the CCLE and gCSI deliveries, now predicting all four target studies. Refitting it gives the delivered CCLE and gCSI predictions back to within 1e-16 (best iteration 2983).
+- **Drug-blind control** (`scripts/lgbm_drug_blind.py`): LightGBM with the same settings, trained on the 978 expression genes only. It gets no drug features, so it gives every drug the same ranking of cell lines. It measures how much of a within-drug ranking comes from general cell-line sensitivity. Best iteration 163.
+- **CatBoost** (`scripts/catboost_on_manifest.py`): same inputs as LightGBM, RMSE loss, learning rate 0.05, `rsm` 0.3, Bernoulli subsample 0.8. Depth 6 and depth 8 were trained with early stopping on the validation records; depth 8 had the lower validation RMSE (0.0820 against 0.0827) and was kept. Both were still improving at the 3,000-iteration limit, so the model is not fully converged. No target-study label was used for any choice.
+- **Summary** (`scripts/drug_blind_summary.py`): test records are grouped by `drug_seen` from C's manifest (whether the drug has GDSC2 training records). In CTRPv2, 49 of the 474 drugs without GDSC2 training records are fixed-ratio mixtures of two compounds (the name gives the ratio, e.g. "(1:1 mol/mol)"); at least 40 of them contain a GDSC2 training drug. They are not new drugs in the usual sense, so this group is also reported as 425 single agents and 49 combination entries. The other three studies have no such entries. Scoring rule as in C's `score_models.py`: a drug counts with at least 3 records and varying labels and predictions. The difference is model minus drug-blind control, with a 95% paired bootstrap interval over drugs (10,000 draws).
+
+`results/control_drug_blind_within_drug_spearman.csv` (mean within-drug Spearman on the test records):
+
+| study | drug group | drugs | test records | drug-blind | LightGBM | LightGBM − drug-blind | CatBoost | CatBoost − drug-blind |
+|---|---|---|---|---|---|---|---|---|
+| CCLE | all drugs | 23 | 9,948 | 0.187 | 0.263 | +0.076 (+0.017 to +0.146) | 0.269 | +0.082 (+0.021 to +0.154) |
+| CCLE | drug in GDSC2 training | 12 | 5,069 | 0.220 | 0.346 | +0.126 (+0.021 to +0.246) | 0.365 | +0.145 (+0.040 to +0.265) |
+| CCLE | drug not in GDSC2 training | 11 | 4,879 | 0.150 | 0.172 | +0.022 (−0.014 to +0.064) | 0.164 | +0.014 (−0.024 to +0.056) |
+| gCSI | all drugs | 42 | 11,192 | 0.201 | 0.327 | +0.126 (+0.073 to +0.183) | 0.321 | +0.120 (+0.068 to +0.177) |
+| gCSI | drug in GDSC2 training | 26 | 7,143 | 0.199 | 0.384 | +0.185 (+0.118 to +0.257) | 0.374 | +0.175 (+0.108 to +0.248) |
+| gCSI | drug not in GDSC2 training | 16 | 4,049 | 0.204 | 0.233 | +0.030 (−0.035 to +0.104) | 0.235 | +0.032 (−0.026 to +0.097) |
+| CTRPv2 | all drugs | 543 | 338,638 | 0.199 | 0.208 | +0.009 (−0.002 to +0.021) | 0.214 | +0.015 (+0.004 to +0.026) |
+| CTRPv2 | drug in GDSC2 training | 69 | 45,001 | 0.256 | 0.372 | +0.116 (+0.078 to +0.158) | 0.376 | +0.120 (+0.081 to +0.160) |
+| CTRPv2 | drug not in GDSC2 training | 474 | 293,637 | 0.190 | 0.184 | −0.006 (−0.016 to +0.005) | 0.190 | −0.000 (−0.010 to +0.010) |
+| CTRPv2 | drug not in GDSC2 training, single agent | 425 | 259,817 | 0.185 | 0.158 | −0.027 (−0.035 to −0.019) | 0.165 | −0.019 (−0.027 to −0.012) |
+| CTRPv2 | drug not in GDSC2 training, combination entry | 49 | 33,820 | 0.241 | 0.413 | +0.172 (+0.126 to +0.220) | 0.407 | +0.166 (+0.118 to +0.216) |
+| PRISM | all drugs | 1,432 | 609,125 | 0.087 | 0.089 | +0.002 (−0.003 to +0.006) | 0.092 | +0.005 (+0.001 to +0.010) |
+| PRISM | drug in GDSC2 training | 101 | 44,520 | 0.128 | 0.244 | +0.116 (+0.087 to +0.147) | 0.243 | +0.115 (+0.085 to +0.146) |
+| PRISM | drug not in GDSC2 training | 1,331 | 564,605 | 0.084 | 0.077 | −0.007 (−0.011 to −0.003) | 0.081 | −0.003 (−0.007 to +0.001) |
+
+- For drugs with GDSC2 training records, both models rank cell lines better than the drug-blind control in all four studies (about +0.12 to +0.19, every interval above zero).
+- For drugs without GDSC2 training records, neither model is better than the control once the CTRPv2 combination entries are set apart: on the 425 CTRPv2 single agents and the 1,331 PRISM drugs both models are slightly below it, and in CCLE and gCSI the intervals include zero.
+- The 49 CTRPv2 combination entries behave like drugs seen in training (about +0.17), as expected when one component is a training drug. Left in the new-drug group they hide the negative difference of the single agents (−0.006 for all 474).
+- CatBoost and LightGBM are within 0.02 of each other in every row.
+- The "all drugs" rows of CTRPv2 and PRISM are low because 87% and 93% of their test records belong to drugs without GDSC2 training records; report the two drug groups separately.
+- One fixed split and one seed per model.
+
 ## Rebuild
 
 ```bash
@@ -219,6 +254,10 @@ python scripts/lgbm_description_control.py --data processed/exp2_table/exp2_aac.
 python scripts/control_summary.py --data processed/exp2_table/exp2_aac.csv.gz --splits <manifest dir> --lightgbm gCSI=<csv> CCLE=<csv> --control <control dir> \
     --txgemma gCSI=<csv> CCLE=<csv> --lightgbm-source <csv> --out results/control_description_only_within_drug_spearman.csv
 # --lightgbm-source: run lgbm_on_manifest.py with the source split as --target-split; only its validation rows are read
+python scripts/lgbm_drug_blind.py --data processed/exp2_table/exp2_aac.csv.gz --source-split <source csv> --target-split <ccle csv> <gcsi csv> <ctrpv2 csv> <prism csv> --out <blind dir>
+python scripts/catboost_on_manifest.py --data processed/exp2_table/exp2_aac.csv.gz --source-split <source csv> --target-split <ccle csv> <gcsi csv> <ctrpv2 csv> <prism csv> --out <catboost dir>
+python scripts/drug_blind_summary.py --data processed/exp2_table/exp2_aac.csv.gz --splits <manifest dir> --blind "<blind dir>/{study}/predictions.csv" \
+    --model "LightGBM=<dir>/{study}.csv" --model "CatBoost=<catboost dir>/{study}/predictions.csv" --out results/control_drug_blind_within_drug_spearman.csv
 # internal check only: make_splits.py --version v2, exp2_lgbm.py, evaluate.py --baselines, evaluate.py <preds>
 # scripts/audit_metrics.py needs processed/pset_csv/ (902 MB, not in the Drive package): run the export_pset.R loop first
 ```
