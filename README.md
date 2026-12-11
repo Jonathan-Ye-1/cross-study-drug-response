@@ -20,6 +20,8 @@ The GDSC2 LoRA run improved mean within-drug Spearman on gCSI from 0.067 to 0.13
 
 The target adaptation drug-mean baseline had MAE of 0.0836 on CCLE and 0.0776 on gCSI. It assigns the same prediction to every cell line for a given drug, so its within-drug Spearman is undefined.
 
+Two supplementary runs compared direct numeric TxGemma and Qwen3-1.7B on the same CCLE and gCSI tests. See the [results and reproduction guide](B_txgemma/followups/aac_model_comparison/README.md).
+
 ## Work packages
 
 | Member | Responsibility | Deliverables |

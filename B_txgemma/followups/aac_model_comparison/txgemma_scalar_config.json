@@ -1,0 +1,23 @@
+{
+  "model": "google/txgemma-2b-predict",
+  "revision": "6b0eb81135ad9e73c9c18409c03e315a5a23a18f",
+  "mode": "direct_aac_scalar_lora_from_base",
+  "prompt_inputs": "same prompt text as original generation run, with no decoded answer",
+  "seed": 42,
+  "micro_batch_size": 2,
+  "effective_batch_size": 8,
+  "train_records": 68064,
+  "validation_records": 16400,
+  "epochs": 1,
+  "learning_rate": 5e-05,
+  "source_manifest_sha256": "21f94f609790a574af18c61212cb5c8b9d97fcc5d0435d0c59068d6825667cce",
+  "table_sha256": "0e9b8b2b290f31bff3dd9b89526be40cae2e7206ff01d2571bb52b789fb396cc",
+  "target_manifest_sha256": {
+    "CCLE": "3a0b2fd6f12a479b258ea508cf19cb6884b5668c64cb88bbe164e04e0f122cb0",
+    "gCSI": "fe03ac9f847e6c3bb91c2f30dbff822fc39d27f124c7b004f2042d94f9f4f41f"
+  },
+  "device": "mps",
+  "loss": "MSE on scalar sigmoid output",
+  "optimizer_steps": 8508,
+  "trainable_lora_parameters": 10383360
+}

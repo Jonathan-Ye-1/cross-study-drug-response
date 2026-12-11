@@ -1,0 +1,17 @@
+study,metric,model,baseline,paired_drugs,mean_difference,ci_low,ci_high
+CCLE,drug_spearman,TxGemma_scalar,TxGemma_generation,23,0.0532741009,0.0127369011,0.0965159288
+CCLE,drug_spearman,Qwen_generation,TxGemma_generation,20,-0.0150671842,-0.0631688116,0.0327205198
+CCLE,top10_recovery,TxGemma_scalar,TxGemma_generation,23,0.0424487229,0.00706492746,0.0780002857
+CCLE,top10_recovery,Qwen_generation,TxGemma_generation,23,-0.0331734352,-0.0700822755,0.000774617839
+CCLE,within_drug_prediction_tie_rate,TxGemma_scalar,TxGemma_generation,23,-0.421456643,-0.50064186,-0.343454869
+CCLE,within_drug_prediction_tie_rate,Qwen_generation,TxGemma_generation,23,0.415760362,0.323264594,0.501011301
+CCLE,mae,TxGemma_scalar,TxGemma_generation,23,-0.00487891756,-0.0183997585,0.00847892465
+CCLE,mae,Qwen_generation,TxGemma_generation,23,-0.000294005988,-0.00611214506,0.00493803096
+gCSI,drug_spearman,TxGemma_scalar,TxGemma_generation,42,-0.0374366633,-0.0908973819,0.0140526178
+gCSI,drug_spearman,Qwen_generation,TxGemma_generation,31,-0.0780124686,-0.142673765,-0.00694603531
+gCSI,top10_recovery,TxGemma_scalar,TxGemma_generation,42,0.00867941875,-0.0339526725,0.0517132542
+gCSI,top10_recovery,Qwen_generation,TxGemma_generation,42,-0.0508266593,-0.087849159,-0.0179332031
+gCSI,within_drug_prediction_tie_rate,TxGemma_scalar,TxGemma_generation,42,-0.419166873,-0.493721053,-0.349873264
+gCSI,within_drug_prediction_tie_rate,Qwen_generation,TxGemma_generation,42,0.28573264,0.198916484,0.371884751
+gCSI,mae,TxGemma_scalar,TxGemma_generation,42,-0.0090933712,-0.0211181626,0.00252653862
+gCSI,mae,Qwen_generation,TxGemma_generation,42,0.00144345185,-0.00727178538,0.010082569
