@@ -22,3 +22,7 @@ python scripts/score_aac.py --data inputs/exp2_aac.csv.gz --splits candidate_aac
 The tables cover the same 9,948 CCLE and 11,192 gCSI held-out records across methods. The script requires one finite prediction per expected ID, reports out-of-range AAC values, and scores them without clipping. Both LightGBM and source-tuned TxGemma use an ordinary least squares slope and intercept fitted on their own predictions for the same target adaptation rows. The per-drug mean uses adaptation labels only and falls back to the pooled adaptation mean for any drug absent there. The actual two runs require zero fallback rows. Within-drug correlations are undefined when a drug gets a constant prediction.
 
 The paired percentile bootstrap samples the drugs, with replacement, for which both models have defined within-drug Spearman. It uses 10,000 draws and seed 42. It estimates uncertainty over drugs conditional on the fixed splits and runs.
+
+## Four-study extension
+
+For the final four-study AAC comparison, pairwise XGBoost, and CTRPv2 single-agent/combination correction, see [the four-study reproduction guide](../C_evaluation/README.md). The corrected summary tables and evaluation scripts are in that directory.
