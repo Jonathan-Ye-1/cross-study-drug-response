@@ -1,19 +1,19 @@
 # Four-study AAC evaluation and pairwise XGBoost
 
-Final December 9 CTRPv2-corrected summary tables and scripts for the frozen GDSC2 → CCLE, gCSI, CTRPv2 and PRISM benchmark. See the [CCLE/gCSI reproduction guide](../scripts/C_AAC_REPRODUCTION.md). The nine models use the same test records and common eligible drugs. XGBoost outputs ranking scores, not AAC values.
+This directory contains the final **December 9 CTRPv2-corrected** summary tables and the scripts used to evaluate the fixed GDSC2 → CCLE, gCSI, CTRPv2 and PRISM tests. It supplements the [CCLE/gCSI evaluation guide](../scripts/C_AAC_REPRODUCTION.md). All nine models are evaluated on the same records and jointly eligible drugs. XGBoost produces ranking scores, not AAC-valued predictions.
 
-## Inputs from the separate team handoff
+## Inputs (from the separate team data/prediction handoff)
 
-Place the following in a local `inputs/` directory (do not commit):
+Create a local `inputs/` directory (not committed). Obtain:
 
-- `exp2_aac.csv.gz` and the frozen `candidate_aac/` directory (source and four target split CSVs); see [data preparation](../A_data/README.md). Train 68,064; validation 16,400; test CCLE 9,948, gCSI 11,192, CTRPv2 338,638, PRISM 609,125.
-- `cell_lincs978_log2cpm.parquet` and `drug_morgan1024.parquet` in `inputs/features/`.
-- `A_LightGBM_AAC_20261208.zip`, `A_LightGBM_drugblind_AAC_20261208.zip`, `A_CatBoost_AAC_20261208.zip`, `B_AAC_overnight_20261208_for_C.zip` (keep the original archive layout).
-- `A_CTRPv2_combination_entries_20261208.csv` (49 rows, `drug_id`) from the shared Drive: **ECBM Project Drive > 2 Report > A_AAC_predictions_20261208**. The historical corrected summary used a list reconstructed from CTRPv2 names containing `mol/mol`; counts and all 16 rounded scores agreed with the data lead's checks, but the original Drive list was not compared ID by ID. Use `CTRPv2_combination_ids.csv` from the **C_AAC_final_20261209** handoff for exact historical regeneration. Verify the 49 sorted IDs joined with newlines and a final newline have SHA-256 `9dd4a6bbc9e6a9c95958f86cf11e020ad7f53397bab94c1e8e47eef06e8bbb5a`.
+- Harmonized `exp2_aac.csv.gz` and the frozen `candidate_aac/` manifest directory (source and four target split CSVs); see [data preparation](../A_data/README.md). GDSC2: 68,064 train and 16,400 validation records. Target tests: CCLE 9,948; gCSI 11,192; CTRPv2 338,638; PRISM 609,125.
+- Features: `cell_lincs978_log2cpm.parquet` and `drug_morgan1024.parquet`, placed in `inputs/features/`.
+- Prediction archives: `A_LightGBM_AAC_20261208.zip`, `A_LightGBM_drugblind_AAC_20261208.zip`, `A_CatBoost_AAC_20261208.zip`, and `B_AAC_overnight_20261208_for_C.zip`. The latter contains the five network prediction families. Use the original archive layout.
+- The 49-combination `A_CTRPv2_combination_entries_20261208.csv` (contains `drug_id`) from the shared Drive **ECBM Project Drive > 2 Report > A_AAC_predictions_20261208**. The final published table was generated using a local list reconstructed from CTRPv2 drug names containing `mol/mol`; its counts and all 16 reported rounded scores agreed with the data lead's checks. The original Drive list was not independently compared ID by ID. To reproduce the exact local grouping, use `CTRPv2_combination_ids.csv` from the **C_AAC_final_20261209** handoff. SHA-256 of sorted IDs joined with a newline and a final newline: `9dd4a6bbc9e6a9c95958f86cf11e020ad7f53397bab94c1e8e47eef06e8bbb5a`. Verify 49 distinct IDs, 425 unseen single agents, and 49 unseen combinations.
 
 ## Run from repository root
 
-Python 3.10+; NumPy, pandas, pyarrow and XGBoost 3.4.1. Check the source split hash and selected boosting rounds against `ranker_config.json`.
+Python 3.10+; dependencies: NumPy, pandas, pyarrow, XGBoost 3.4.1 (original ranker version). Use the saved source-split hash and selected boosting rounds in `ranker_config.json` to check the run.
 
 ```bash
 python -m pip install numpy pandas pyarrow xgboost==3.4.1
@@ -31,10 +31,11 @@ python C_evaluation/compare_fingerprints.py --scores reproduced/per_drug.csv \
   --output reproduced/fingerprint_comparison.csv
 ```
 
-The scorer verifies IDs, coverage and AAC endpoints; bootstrap intervals use 5,000 paired drug resamples (seed 42). The full rerun computes subgroup MAEs where applicable. The committed historical summary intentionally leaves the new CTRPv2 subgroup MAEs blank.
+The scorer verifies IDs, coverage and AAC endpoints. Bootstrap intervals use 5,000 paired drug resamples (seed 42). This full rerun computes subgroup MAEs where applicable. The committed historical `comparison.csv` intentionally leaves the newly separated CTRPv2 MAEs blank.
 
-### Exact historical regeneration without retraining
-Extract the pre-correction December 8 **C_AAC_final_20261208** handoff into `previous/` (requires `comparison.csv`, `per_drug.csv`, `fingerprint_comparison.csv`).
+### Exact historical table regeneration without retraining
+
+Extract the December 8 pre-correction **C_AAC_final_20261208** handoff into `previous/` (requires `comparison.csv`, `per_drug.csv`, `fingerprint_comparison.csv`), and use the historical combination list above. The reaggregation preserves all unaffected intervals and the original blank subgroup MAEs.
 
 ```bash
 python C_evaluation/update_ctrpv2_tables.py previous \
@@ -44,6 +45,6 @@ python C_evaluation/compare_fingerprints.py --scores reproduced/per_drug.csv \
   --output reproduced/fingerprint_comparison.csv
 ```
 
-The corrected tables retain 425 unseen single agents (259,817 records) and 49 combination entries (33,820 records). Combination components may have appeared in GDSC2 training. The roster is unchanged. The two committed CSVs were regenerated byte-for-byte from the previous tables using these commands.
+The committed tables retain the 425 single-agent drugs (259,817 records) and 49 combinations (33,820 records). Complete combination entries were unseen in GDSC2; individual components may have been seen. The original test roster is unchanged.
 
-Results for matched-budget training and top-10% screening are already in [multisource](../B_txgemma/followups/extended_aac/multisource/README.md) and [top10](../B_txgemma/followups/extended_aac/top10/README.md). Raw inputs, per-record predictions, weights and team archives remain outside GitHub.
+Matched-budget training and top-10% screening are documented separately in [multisource](../B_txgemma/followups/extended_aac/multisource/README.md) and [top10](../B_txgemma/followups/extended_aac/top10/README.md). No original data, record-level predictions, trained weights or team archives are included in this directory.
